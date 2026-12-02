@@ -1,0 +1,1362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jo Bachay Hain Sang Samait Lo — Vintage Lollywood Key Art & Interactive Archive</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Noto+Nastaliq+Urdu:wght@700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --litho-paper: #EDE2C8;
+            --litho-paper-dark: #DFD0B0;
+            --litho-teal: #356866;
+            --litho-teal-light: #75A39E;
+            --litho-red: #C4422B;
+            --litho-ink: #1C2529;
+            --litho-ochre: #D69E49;
+            --blueprint-blue: #1A344A;
+            --blueprint-line: #5296A8;
+        }
+
+        * { box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: var(--litho-paper);
+            background-image:
+                radial-gradient(rgba(28, 37, 41, 0.05) 1.5px, transparent 0),
+                linear-gradient(180deg, #E5D7B8 0%, #EFE5CE 50%, #E2D2B2 100%);
+            background-size: 24px 24px, 100% 100%;
+            color: var(--litho-ink);
+            font-family: 'Courier Prime', monospace;
+            border: 14px solid var(--litho-red);
+            min-height: 100vh;
+        }
+
+        /* ---------------- HEADER ---------------- */
+        header {
+            max-width: 1100px;
+            margin: 32px auto 24px;
+            padding: 28px 24px 32px;
+            text-align: center;
+            border-top: 6px double var(--litho-ink);
+            border-bottom: 6px double var(--litho-ink);
+            background: rgba(255, 250, 238, 0.55);
+        }
+
+        .studio-credit {
+            font-family: 'Oswald', sans-serif;
+            font-size: 0.98rem;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: var(--litho-teal);
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .studio-sub {
+            font-style: italic;
+            font-size: 0.98rem;
+            color: var(--litho-red);
+            margin-bottom: 10px;
+        }
+
+        .urdu-title {
+            font-family: 'Noto Nastaliq Urdu', serif;
+            font-size: clamp(2.1rem, 5vw, 3.1rem);
+            line-height: 2.15;
+            margin: 0 0 8px;
+            color: var(--litho-ink);
+            text-shadow: 2px 2px 0px var(--litho-ochre);
+        }
+
+        h1 {
+            font-family: 'Anton', sans-serif;
+            font-size: clamp(2.4rem, 5.8vw, 4.6rem);
+            font-weight: 400;
+            letter-spacing: 4px;
+            line-height: 1.02;
+            text-transform: uppercase;
+            color: var(--litho-red);
+            margin: 0 0 16px;
+            -webkit-text-stroke: 1.5px var(--litho-ink);
+            text-shadow: 5px 5px 0px var(--litho-ink), 7px 7px 0px var(--litho-teal-light);
+        }
+
+        .billing-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            border-top: 2px solid var(--litho-teal);
+            padding-top: 12px;
+            margin-top: 10px;
+            font-family: 'Oswald', sans-serif;
+            font-size: 0.88rem;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: var(--litho-teal);
+        }
+
+        .billing-row span strong { color: var(--litho-ink); }
+
+        /* ---------------- HERO ENSEMBLE POSTER + MANIFESTO ---------------- */
+        .showcase-grid {
+            display: grid;
+            grid-template-columns: 420px 1fr;
+            max-width: 1100px;
+            margin: 0 auto 44px;
+            gap: 32px;
+            padding: 0 20px;
+            align-items: stretch;
+        }
+
+        .showcase-poster {
+            border: 4px solid var(--litho-ink);
+            box-shadow: 10px 10px 0 var(--litho-teal), 14px 14px 0 var(--litho-ink);
+            position: relative;
+            background: var(--litho-paper-dark);
+            aspect-ratio: 2 / 3;
+            overflow: hidden;
+        }
+
+        .showcase-poster img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .poster-hero-header,
+        .poster-hero-footer {
+            position: absolute;
+            left: 0;
+            right: 0;
+            text-align: center;
+            background: rgba(237, 226, 200, 0.9);
+            padding: 6px 14px;
+            border-top: 1px solid rgba(28, 37, 41, 0.25);
+            border-bottom: 1px solid rgba(28, 37, 41, 0.25);
+        }
+
+        .poster-hero-header { top: 2%; }
+        .poster-hero-footer { bottom: 2%; }
+
+        .poster-hero-header .urdu-stamp {
+            font-family: 'Noto Nastaliq Urdu', serif;
+            font-size: 1rem;
+            color: var(--litho-ink);
+            line-height: 1.6;
+            display: block;
+        }
+
+        .poster-hero-header .en-stamp {
+            font-family: 'Anton', sans-serif;
+            font-size: 0.95rem;
+            letter-spacing: 2px;
+            color: var(--litho-red);
+            -webkit-text-stroke: 0.6px var(--litho-ink);
+        }
+
+        .poster-hero-footer .billing {
+            font-family: 'Anton', sans-serif;
+            font-size: 1.3rem;
+            letter-spacing: 2px;
+            color: var(--litho-teal);
+            -webkit-text-stroke: 0.7px var(--litho-ink);
+            text-transform: uppercase;
+        }
+
+        .poster-hero-footer .sub-billing {
+            font-family: 'Oswald', sans-serif;
+            font-size: 0.72rem;
+            color: var(--litho-ink);
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            font-weight: 700;
+        }
+
+        .manifesto-panel {
+            background: rgba(255, 250, 238, 0.55);
+            border: 4px solid var(--litho-ink);
+            padding: 32px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-shadow: 10px 10px 0 rgba(196, 66, 43, 0.25);
+        }
+
+        .manifesto-panel h3 {
+            font-family: 'Oswald', sans-serif;
+            font-size: 1.45rem;
+            color: var(--litho-red);
+            margin: 0 0 14px;
+            border-bottom: 2px solid var(--litho-ink);
+            padding-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .manifesto-panel p {
+            font-size: 0.98rem;
+            line-height: 1.65;
+            margin: 0 0 14px;
+        }
+
+        .quick-jump-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 12px;
+            padding-top: 14px;
+            border-top: 1.5px dashed var(--litho-teal);
+        }
+
+        .jump-btn {
+            background: var(--litho-teal);
+            color: var(--litho-paper);
+            text-decoration: none;
+            padding: 8px 14px;
+            border: 2px solid var(--litho-ink);
+            box-shadow: 3px 3px 0 var(--litho-ink);
+            font-family: 'Oswald', sans-serif;
+            font-size: 0.82rem;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+            transition: 0.2s;
+        }
+
+        .jump-btn:hover { background: var(--litho-red); }
+
+        /* ---------------- LIVING HAVELI SCROLLYTELLER ---------------- */
+        .stage-wrapper {
+            padding: 44px 16px 80px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background: rgba(28, 37, 41, 0.03);
+            border-top: 4px double var(--litho-ink);
+            border-bottom: 4px double var(--litho-ink);
+        }
+
+        .nav-controls {
+            display: flex;
+            gap: 14px;
+            margin-bottom: 26px;
+            align-items: center;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .instruction-banner {
+            background: var(--litho-teal);
+            color: #FFF8E7;
+            border: 2px solid var(--litho-ink);
+            box-shadow: 3px 3px 0px var(--litho-ink);
+            padding: 8px 18px;
+            font-family: 'Oswald', sans-serif;
+            font-size: 0.88rem;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+
+        .blueprint-toggle {
+            background: var(--litho-ochre);
+            color: var(--litho-ink);
+            border: 2px solid var(--litho-ink);
+            box-shadow: 3px 3px 0px var(--litho-ink);
+            padding: 8px 18px;
+            font-family: 'Oswald', sans-serif;
+            font-weight: 700;
+            font-size: 0.88rem;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .blueprint-toggle:hover {
+            background: var(--litho-red);
+            color: var(--litho-paper);
+        }
+
+        .blueprint-toggle.active-mode {
+            background: var(--blueprint-blue);
+            color: #fff;
+            border-color: var(--blueprint-line);
+            box-shadow: 3px 3px 0px var(--blueprint-line);
+        }
+
+        .scrollytell-area {
+            display: grid;
+            grid-template-columns: 240px 1fr;
+            max-width: 1040px;
+            width: 100%;
+            gap: 30px;
+            position: relative;
+        }
+
+        .timeline-sidebar {
+            position: sticky;
+            top: 32px;
+            height: fit-content;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            padding: 16px;
+            background: rgba(255, 250, 238, 0.65);
+            border: 2px solid var(--litho-ink);
+            box-shadow: 5px 5px 0 var(--litho-teal);
+        }
+
+        .timeline-marker {
+            font-family: 'Oswald', sans-serif;
+            font-size: 0.86rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: var(--litho-teal);
+            cursor: pointer;
+            transition: all 0.25s;
+            padding: 8px 10px;
+            border-left: 3px solid transparent;
+        }
+
+        .timeline-marker.active {
+            color: var(--litho-red);
+            border-left: 4px solid var(--litho-red);
+            background: var(--litho-paper-dark);
+            font-weight: 700;
+        }
+
+        .timeline-marker span {
+            display: block;
+            font-family: 'Courier Prime', monospace;
+            font-size: 0.72rem;
+            text-transform: none;
+            color: var(--litho-ink);
+            margin-top: 3px;
+            font-weight: 400;
+        }
+
+        .haveli-container {
+            position: relative;
+            width: 100%;
+            background: var(--litho-paper-dark);
+            border: 4px solid var(--litho-ink);
+            box-shadow: 12px 12px 0px var(--litho-teal), 16px 16px 0px var(--litho-ink);
+            overflow: hidden;
+            transition: all 0.4s ease;
+        }
+
+        .haveli-image {
+            width: 100%;
+            display: block;
+            filter: contrast(1.05) saturate(0.95);
+            transition: opacity 0.4s ease, filter 0.4s ease;
+        }
+
+        /* Ambient Flickering Lanterns & Twilight Motes */
+        .lantern-glow {
+            position: absolute;
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(245, 195, 90, 0.45) 0%, rgba(245, 195, 90, 0) 70%);
+            pointer-events: none;
+            mix-blend-mode: screen;
+            animation: lanternPulse 3.2s infinite ease-in-out;
+            z-index: 2;
+        }
+
+        @keyframes lanternPulse {
+            0%, 100% { transform: scale(0.95); opacity: 0.55; }
+            50% { transform: scale(1.18); opacity: 0.95; }
+        }
+
+        .haveli-container.blueprint-active .lantern-glow { display: none; }
+
+        /* Blueprint Overlay */
+        .haveli-container.blueprint-active {
+            background: var(--blueprint-blue);
+            border-color: var(--blueprint-line);
+            box-shadow: 12px 12px 0px rgba(0,0,0,0.4), 16px 16px 0px var(--blueprint-line);
+        }
+
+        .haveli-container.blueprint-active .haveli-image {
+            opacity: 0.14;
+            filter: grayscale(1) invert(0.85) brightness(0.65);
+        }
+
+        .blueprint-overlay {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+            background-image:
+                linear-gradient(rgba(82, 150, 168, 0.2) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(82, 150, 168, 0.2) 1px, transparent 1px);
+            background-size: 22px 22px;
+            z-index: 2;
+        }
+
+        .haveli-container.blueprint-active .blueprint-overlay { opacity: 1; }
+
+        .blueprint-label {
+            position: absolute;
+            color: #9EE2F5;
+            font-family: 'Courier Prime', monospace;
+            font-weight: bold;
+            font-size: 0.74rem;
+            border: 1px dashed var(--blueprint-line);
+            padding: 5px 9px;
+            pointer-events: none;
+            display: none;
+            z-index: 3;
+            background: rgba(18, 38, 56, 0.9);
+        }
+
+        .haveli-container.blueprint-active .blueprint-label { display: block; }
+
+        #label-top      { top: 11%; left: 6%; }
+        #label-middle-l { top: 34%; left: 4%; }
+        #label-middle-c { top: 53%; right: 4%; }
+        #label-bottom   { bottom: 7%; left: 6%; }
+
+        /* Hotspots */
+        .hotspot {
+            position: absolute;
+            transform: translate(-50%, -50%);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: rgba(196, 66, 43, 0.95);
+            border: 3.5px solid var(--litho-paper);
+            outline: 2px solid var(--litho-ink);
+            cursor: pointer;
+            transition: transform 0.25s ease, background 0.25s ease;
+            animation: stampPulse 2.4s infinite;
+            z-index: 5;
+        }
+
+        .hotspot::after {
+            content: '★';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -51%);
+            color: var(--litho-paper);
+            font-size: 1.15rem;
+        }
+
+        @keyframes stampPulse {
+            0% { box-shadow: 0 0 0 0 rgba(196, 66, 43, 0.8); }
+            70% { box-shadow: 0 0 0 16px rgba(196, 66, 43, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(196, 66, 43, 0); }
+        }
+
+        .hotspot:hover {
+            transform: translate(-50%, -50%) scale(1.22);
+            background: var(--litho-teal);
+        }
+
+        .haveli-container.blueprint-active .hotspot {
+            background: var(--blueprint-line);
+            border-color: var(--blueprint-blue);
+            outline-color: #9EE2F5;
+        }
+
+        #sikandar-btn { top: 27%; left: 50%; }
+        #liza-btn     { top: 44%; left: 21%; }
+        #shehryar-btn { top: 61%; left: 50%; }
+        #amina-btn    { top: 83%; left: 50%; }
+
+        .hotspot-label {
+            position: absolute;
+            bottom: 58px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--litho-paper);
+            color: var(--litho-ink);
+            padding: 6px 14px;
+            border: 2.5px solid var(--litho-ink);
+            box-shadow: 4px 4px 0px var(--litho-red);
+            font-family: 'Oswald', sans-serif;
+            font-size: 0.88rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            white-space: nowrap;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.25s ease;
+        }
+
+        .hotspot:hover .hotspot-label { opacity: 1; }
+
+        /* ---------------- INTERACTIVE PREMIERE TICKET STUDIO (SESSION 3) ---------------- */
+        .ticket-studio {
+            max-width: 1100px;
+            margin: 48px auto 20px;
+            padding: 0 20px;
+        }
+
+        .studio-box {
+            background: rgba(255, 250, 238, 0.6);
+            border: 4px solid var(--litho-ink);
+            box-shadow: 10px 10px 0 var(--litho-ochre), 14px 14px 0 var(--litho-ink);
+            padding: 32px;
+        }
+
+        .studio-box h2 {
+            font-family: 'Anton', sans-serif;
+            font-size: 2.1rem;
+            letter-spacing: 2px;
+            color: var(--litho-teal);
+            -webkit-text-stroke: 0.8px var(--litho-ink);
+            margin: 0 0 6px;
+            text-transform: uppercase;
+        }
+
+        .studio-desc {
+            font-size: 0.95rem;
+            margin: 0 0 24px;
+            color: var(--litho-ink);
+        }
+
+        .ticket-grid {
+            display: grid;
+            grid-template-columns: 320px 1fr;
+            gap: 28px;
+            align-items: center;
+        }
+
+        .ticket-controls label {
+            display: block;
+            font-family: 'Oswald', sans-serif;
+            font-size: 0.82rem;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: var(--litho-red);
+            margin-bottom: 5px;
+            font-weight: 700;
+        }
+
+        .ticket-controls input,
+        .ticket-controls select {
+            width: 100%;
+            padding: 9px 12px;
+            margin-bottom: 14px;
+            background: #FFFDF7;
+            border: 2px solid var(--litho-ink);
+            font-family: 'Courier Prime', monospace;
+            font-size: 0.9rem;
+            color: var(--litho-ink);
+        }
+
+        .download-ticket-btn {
+            width: 100%;
+            padding: 12px 16px;
+            background: var(--litho-red);
+            color: var(--litho-paper);
+            border: 2.5px solid var(--litho-ink);
+            box-shadow: 4px 4px 0 var(--litho-ink);
+            font-family: 'Oswald', sans-serif;
+            font-size: 0.95rem;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .download-ticket-btn:hover { background: var(--litho-teal); }
+
+        .ticket-canvas-wrap {
+            display: flex;
+            justify-content: center;
+            background: var(--litho-paper-dark);
+            border: 2px dashed var(--litho-ink);
+            padding: 20px;
+        }
+
+        #ticket-canvas {
+            max-width: 100%;
+            height: auto;
+            box-shadow: 6px 6px 0 rgba(28, 37, 41, 0.35);
+        }
+
+        /* ---------------- POPUP MODALS ---------------- */
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(28, 37, 41, 0.9);
+            z-index: 100;
+            justify-content: center;
+            align-items: center;
+            padding: 24px;
+            backdrop-filter: blur(4px);
+        }
+
+        .modal.active { display: flex; }
+
+        .modal-content {
+            background: var(--litho-paper);
+            border: 5px solid var(--litho-ink);
+            box-shadow: 12px 12px 0px var(--litho-red);
+            max-width: 1000px;
+            width: 100%;
+            display: grid;
+            grid-template-columns: 420px 1fr;
+            position: relative;
+            max-height: 94vh;
+            overflow: hidden;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 10px; right: 14px;
+            background: var(--litho-red);
+            color: var(--litho-paper);
+            border: 2px solid var(--litho-ink);
+            width: 36px; height: 36px;
+            font-size: 1.5rem; font-weight: bold;
+            cursor: pointer; z-index: 10;
+            line-height: 1;
+        }
+
+        .poster-frame {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 2 / 3;
+            background: var(--litho-paper-dark);
+            border-right: 4px solid var(--litho-ink);
+            overflow: hidden;
+        }
+
+        .poster-frame img {
+            width: 100%; height: 100%;
+            object-fit: cover; display: block;
+        }
+
+        .poster-top-type,
+        .poster-bottom-type {
+            position: absolute;
+            left: 0; right: 0;
+            text-align: center;
+            pointer-events: none;
+            background: rgba(237, 226, 200, 0.9);
+            padding: 6px 14px;
+            border-top: 1px solid rgba(28, 37, 41, 0.25);
+            border-bottom: 1px solid rgba(28, 37, 41, 0.25);
+        }
+
+        .poster-top-type { top: 2.5%; }
+        .poster-bottom-type { bottom: 2.5%; }
+
+        .poster-top-type .mini-urdu {
+            font-family: 'Noto Nastaliq Urdu', serif;
+            font-size: 0.95rem; color: var(--litho-ink);
+            line-height: 1.5; display: block;
+        }
+
+        .poster-top-type .mini-eng {
+            font-family: 'Anton', sans-serif;
+            font-size: 0.85rem; letter-spacing: 1.5px;
+            color: var(--litho-red); -webkit-text-stroke: 0.6px var(--litho-ink);
+            text-transform: uppercase;
+        }
+
+        .poster-bottom-type .char-stamp {
+            font-family: 'Anton', sans-serif;
+            font-size: 1.4rem; letter-spacing: 2px;
+            color: var(--litho-teal); -webkit-text-stroke: 0.8px var(--litho-ink);
+            text-shadow: 2px 2px 0px var(--litho-paper);
+            text-transform: uppercase;
+        }
+
+        .modal-info {
+            padding: 36px 38px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .tier-badge {
+            display: inline-block;
+            font-family: 'Oswald', sans-serif;
+            font-size: 0.82rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            background: var(--litho-teal);
+            color: var(--litho-paper);
+            padding: 3px 10px;
+            border: 1.5px solid var(--litho-ink);
+            margin-bottom: 12px;
+        }
+
+        .modal-character {
+            font-family: 'Anton', sans-serif;
+            font-size: 2.5rem; letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--litho-red); -webkit-text-stroke: 1.2px var(--litho-ink);
+            text-shadow: 3px 3px 0px var(--litho-ochre);
+            margin: 0 0 4px;
+        }
+
+        .modal-role {
+            font-family: 'Oswald', sans-serif;
+            font-size: 1rem; text-transform: uppercase;
+            letter-spacing: 1.5px; color: var(--litho-teal);
+            margin-bottom: 16px;
+        }
+
+        .modal-bio {
+            font-size: 1.02rem; line-height: 1.6;
+            color: var(--litho-ink); margin: 0;
+        }
+
+        .relationship-row {
+            margin-top: 18px;
+            border-top: 2px solid var(--litho-ink);
+            padding-top: 12px;
+        }
+
+        .relationship-title {
+            font-family: 'Oswald', sans-serif;
+            font-size: 0.8rem; letter-spacing: 1.5px;
+            text-transform: uppercase; color: var(--litho-red);
+            margin-bottom: 6px;
+        }
+
+        .relationship-link {
+            background: var(--litho-paper-dark);
+            border: 1.5px solid var(--litho-ink);
+            color: var(--litho-ink);
+            padding: 6px 14px;
+            font-size: 0.82rem;
+            cursor: pointer;
+            text-transform: uppercase;
+            font-family: 'Oswald', sans-serif;
+            transition: all 0.2s;
+        }
+
+        .relationship-link:hover {
+            background: var(--litho-red);
+            color: var(--litho-paper);
+        }
+
+        .process-toggle-btn {
+            background: var(--litho-ochre);
+            border: 2px solid var(--litho-ink);
+            box-shadow: 4px 4px 0px var(--litho-ink);
+            color: var(--litho-ink);
+            padding: 12px 20px;
+            cursor: pointer;
+            font-family: 'Oswald', sans-serif; font-weight: 700;
+            letter-spacing: 1.5px; text-transform: uppercase;
+            font-size: 0.9rem; transition: all 0.2s ease;
+            margin-top: 22px; width: 100%;
+        }
+
+        .process-toggle-btn:hover {
+            background: var(--litho-red); color: var(--litho-paper);
+        }
+
+        .process-section {
+            display: none;
+            margin-top: 16px; padding: 16px;
+            background: var(--litho-paper-dark);
+            border: 2.5px solid var(--litho-ink);
+        }
+
+        .process-section.active { display: block; }
+
+        .process-section h4 {
+            font-family: 'Oswald', sans-serif; color: var(--litho-red);
+            font-size: 0.88rem; letter-spacing: 1.5px;
+            margin: 0 0 4px; text-transform: uppercase;
+        }
+
+        .process-section p {
+            font-size: 0.88rem; color: var(--litho-ink);
+            line-height: 1.5; margin: 0 0 12px;
+        }
+
+        .process-section p:last-child { margin-bottom: 0; }
+
+        /* ---------------- FOOTER COLOPHON ---------------- */
+        footer {
+            max-width: 1100px;
+            margin: 40px auto 30px;
+            padding: 36px 24px;
+            border-top: 6px double var(--litho-ink);
+            background: rgba(255, 250, 238, 0.55);
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1.4fr 1.1fr 1.4fr;
+            gap: 28px;
+            border-bottom: 2px solid var(--litho-ink);
+            padding-bottom: 26px;
+            margin-bottom: 18px;
+        }
+
+        .footer-col h3 {
+            font-family: 'Oswald', sans-serif;
+            font-size: 1rem;
+            color: var(--litho-red);
+            text-transform: uppercase;
+            margin: 0 0 14px;
+            letter-spacing: 1.5px;
+            border-bottom: 2px solid var(--litho-teal);
+            padding-bottom: 4px;
+        }
+
+        .footer-col p {
+            font-size: 0.88rem;
+            line-height: 1.55;
+            margin-top: 0;
+        }
+
+        .swatch-box {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .color-specimen {
+            flex: 1 1 calc(50% - 8px);
+            border: 2px solid var(--litho-ink);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px;
+            background: #fff;
+            font-size: 0.72rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.15s;
+        }
+
+        .color-specimen:hover { transform: translateY(-2px); }
+
+        .color-dot {
+            width: 24px;
+            height: 24px;
+            border: 1px solid var(--litho-ink);
+            flex-shrink: 0;
+        }
+
+        .specimen-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.78rem;
+        }
+
+        .specimen-table td {
+            padding: 5px 0;
+            border-bottom: 1px dashed rgba(28, 37, 41, 0.2);
+        }
+
+        .specimen-table td:last-child {
+            font-weight: bold;
+            color: var(--litho-red);
+            text-align: right;
+        }
+
+        .colophon-bottom {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+            font-size: 0.8rem;
+            color: var(--litho-teal);
+            text-transform: uppercase;
+            font-family: 'Oswald', sans-serif;
+            letter-spacing: 1px;
+        }
+
+        @media (max-width: 860px) {
+            .showcase-grid { grid-template-columns: 1fr; }
+            .scrollytell-area { grid-template-columns: 1fr; }
+            .timeline-sidebar { display: none; }
+            .ticket-grid { grid-template-columns: 1fr; }
+            .modal-content { grid-template-columns: 1fr; max-width: 440px; overflow-y: auto; }
+            .poster-frame { border-right: none; border-bottom: 4px solid var(--litho-ink); }
+            .modal-info { padding: 24px 20px; }
+            .footer-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="studio-credit">Netflix Pakistan Originals &bull; Vintage Lollywood Redesign</div>
+        <div class="studio-sub">Presents a Multi-Generational Architectural Key Art Study</div>
+        <h2 class="urdu-title" lang="ur" dir="rtl">جو بچے ہیں سنگ سمیٹ لو</h2>
+        <h1>JO BACHAY HAIN SANG SAMAIT LO</h1>
+        <div class="billing-row">
+            <span>Based on the Novel by <strong>Farhat Ishtiaq</strong></span>
+            <span>Architecture: <strong>Lahore &bull; Karachi &bull; Multan</strong></span>
+            <span>Style: <strong>1960s Lithograph Cinema</strong></span>
+        </div>
+    </header>
+
+    <!-- SESSION 2: MAIN ENSEMBLE POSTER + CAMPAIGN MANIFESTO -->
+    <section class="showcase-grid">
+        <div class="showcase-poster">
+            <img src="main-poster.jpg" alt="Ensemble Redesign Film Poster">
+            <div class="poster-hero-header">
+                <span class="urdu-stamp" lang="ur" dir="rtl">جو بچے ہیں سنگ سمیٹ لو</span>
+                <span class="en-stamp">JO BACHAY HAIN SANG SAMAIT LO</span>
+            </div>
+            <div class="poster-hero-footer">
+                <div class="billing">A Multi-Generational Saga</div>
+                <div class="sub-billing">Netflix Original Series &bull; December Premiere</div>
+            </div>
+        </div>
+
+        <div class="manifesto-panel">
+            <div>
+                <h3>Campaign Redesign Manifesto</h3>
+                <p><strong>A Critique of Flat Modern Key Art:</strong> When Netflix announced <em>Jo Bachay Hain Sang Samait Lo</em>, its promotional visuals relied on generic contemporary templates—missing the poetic weight of Farhat Ishtiaq’s multi-generational story.</p>
+                <p><strong>The Architectural Lens:</strong> This campaign reimagines the series through <strong>1960s hand-painted Pakistani Lollywood cinema lithography</strong> (inspired by classics like <em>Intezar</em> and <em>Badnam</em>) fused with an ancestral <em>haveli</em> uniting Karachi’s Mohatta Palace, Lahore’s Wazir Khan Mosque, and Lahore Fort.</p>
+                <p><strong>Vertical Generational Navigation:</strong> As you scroll down the building below, each floor descends deeper into family memory—from Sikandar’s solitary twilight domes down to Amina’s warm courtyard gate.</p>
+            </div>
+            <div class="quick-jump-row">
+                <a href="#haveli-section" class="jump-btn">&#9733; Explore the Haveli</a>
+                <a href="#ticket-section" class="jump-btn">&#9998; Print Premiere Ticket</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- SESSION 2: LIVING HAVELI SCROLLYTELLER & BLUEPRINT MODE -->
+    <main class="stage-wrapper" id="haveli-section">
+        <div class="nav-controls">
+            <div class="instruction-banner">&#9733; Click a Landmark Star on the Haveli to Open Character Poster</div>
+            <button class="blueprint-toggle" id="mode-toggle-btn" onclick="toggleBlueprintMode()">Blueprint Mode View</button>
+        </div>
+
+        <div class="scrollytell-area">
+            <aside class="timeline-sidebar">
+                <div class="timeline-marker active" id="side-top" onclick="scrollToTier(120)">
+                    Act I. The Sky Domes
+                    <span>Sikandar • Mohatta Terrace</span>
+                </div>
+                <div class="timeline-marker" id="side-middle-l" onclick="scrollToTier(420)">
+                    Act II. The Jharokha
+                    <span>Liza • Wazir Khan Tilework</span>
+                </div>
+                <div class="timeline-marker" id="side-middle-c" onclick="scrollToTier(620)">
+                    Act III. The Royal Arch
+                    <span>Shehryar • Mughal Symmetry</span>
+                </div>
+                <div class="timeline-marker" id="side-bottom" onclick="scrollToTier(880)">
+                    Act IV. Courtyard Gate
+                    <span>Amina • Lahore Fort Base</span>
+                </div>
+            </aside>
+
+            <div class="haveli-container" id="haveli-wrapper">
+                <img src="haveli-bg.jpg" class="haveli-image" alt="Historical Pakistani Ancestral Haveli">
+
+                <!-- Subtle ambient lantern glows over architectural windows -->
+                <div class="lantern-glow" style="top: 25%; left: 48%;"></div>
+                <div class="lantern-glow" style="top: 43%; left: 66%; animation-delay: 1.1s;"></div>
+                <div class="lantern-glow" style="top: 80%; left: 48%; animation-delay: 0.6s;"></div>
+
+                <!-- Architectural Blueprint Layer -->
+                <div class="blueprint-overlay"></div>
+                <div class="blueprint-label" id="label-top">01: Mohatta Palace Cupolas (Karachi)</div>
+                <div class="blueprint-label" id="label-middle-l">02: Carved Wood Jharokha Balcony</div>
+                <div class="blueprint-label" id="label-middle-c">03: Wazir Khan Kashi-Kari Glazed Tile</div>
+                <div class="blueprint-label" id="label-bottom">04: Lahore Fort Red Sandstone &amp; Pietra Dura</div>
+
+                <button class="hotspot" id="sikandar-btn" onclick="openModal('sikandar')" aria-label="Explore Sikandar Shehryar">
+                    <span class="hotspot-label">Sikandar Shehryar</span>
+                </button>
+                <button class="hotspot" id="liza-btn" onclick="openModal('liza')" aria-label="Explore Liza">
+                    <span class="hotspot-label">Liza</span>
+                </button>
+                <button class="hotspot" id="shehryar-btn" onclick="openModal('shehryar')" aria-label="Explore Shehryar">
+                    <span class="hotspot-label">Shehryar</span>
+                </button>
+                <button class="hotspot" id="amina-btn" onclick="openModal('amina')" aria-label="Explore Amina">
+                    <span class="hotspot-label">Amina</span>
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <!-- SESSION 3: INTERACTIVE VINTAGE LOLLYWOOD TICKET GENERATOR -->
+    <section class="ticket-studio" id="ticket-section">
+        <div class="studio-box">
+            <h2>Vintage Lahore Cinema Premiere Pass</h2>
+            <p class="studio-desc">Customize a collectible 1960s lithograph premiere pass for <em>Jo Bachay Hain Sang Samait Lo</em>—choose an ink edition, select your character dedication, and download a print-ready PNG.</p>
+            <div class="ticket-grid">
+                <div class="ticket-controls">
+                    <label for="guest-name">Guest Name on Pass</label>
+                    <input type="text" id="guest-name" value="Zoya A." maxlength="28" oninput="drawTicket()">
+
+                    <label for="ticket-palette">Lithograph Ink Edition</label>
+                    <select id="ticket-palette" onchange="drawTicket()">
+                        <option value="intezar">1956 Intezar Seafoam &amp; Vermilion</option>
+                        <option value="badnam">1966 Badnam Nocturne &amp; Ochre</option>
+                        <option value="lahore">Lahore Sandstone &amp; Lapis Ink</option>
+                    </select>
+
+                    <label for="ticket-dedication">Featured Architectural Tier</label>
+                    <select id="ticket-dedication" onchange="drawTicket()">
+                        <option value="ACT I • MOHATTA PALACE TERRACE (SIKANDAR)">Act I • Mohatta Palace (Sikandar)</option>
+                        <option value="ACT II • WAZIR KHAN JHAROKHA (LIZA)">Act II • Wazir Khan Jharokha (Liza)</option>
+                        <option value="ACT III • CENTRAL MUGHAL ARCH (SHEHRYAR)">Act III • Central Mughal Arch (Shehryar)</option>
+                        <option value="ACT IV • LAHORE FORT GATE (AMINA)">Act IV • Lahore Fort Gate (Amina)</option>
+                    </select>
+
+                    <button class="download-ticket-btn" onclick="downloadTicket()">&#8681; Download Premiere Pass (.PNG)</button>
+                </div>
+
+                <div class="ticket-canvas-wrap">
+                    <canvas id="ticket-canvas" width="680" height="290"></canvas>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CHARACTER POSTER MODAL -->
+    <div class="modal" id="char-modal" role="dialog" aria-modal="true">
+        <div class="modal-content">
+            <button class="close-btn" onclick="closeModal()" aria-label="Close modal">&times;</button>
+            
+            <div class="poster-frame">
+                <img id="modal-img" src="" alt="Character Poster">
+                <div class="poster-top-type">
+                    <span class="mini-urdu" lang="ur" dir="rtl">جو بچے ہیں سنگ سمیٹ لو</span>
+                    <span class="mini-eng">Jo Bachay Hain Sang Samait Lo</span>
+                </div>
+                <div class="poster-bottom-type">
+                    <div class="char-stamp" id="poster-char-name">Character</div>
+                </div>
+            </div>
+
+            <div class="modal-info">
+                <div>
+                    <div class="tier-badge" id="modal-tier">Tier</div>
+                    <h2 class="modal-character" id="modal-title">Name</h2>
+                    <div class="modal-role" id="modal-role">Role</div>
+                    <p class="modal-bio" id="modal-bio">Bio</p>
+                    
+                    <div class="relationship-row">
+                        <div class="relationship-title">Generational Connection:</div>
+                        <button class="relationship-link" id="rel-link" onclick="navigateFamily()">Next Character &rarr;</button>
+                    </div>
+                </div>
+
+                <div>
+                    <button class="process-toggle-btn" id="process-btn" onclick="toggleProcess()">+ Behind the Art &amp; AI Process</button>
+                    <div class="process-section" id="process-box">
+                        <h4>Architectural Reference</h4>
+                        <p id="process-arch"></p>
+                        <h4>Lollywood Lithograph &amp; AI Notes</h4>
+                        <p id="process-notes"></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SESSION 4: DESIGN SYSTEM & LITHOGRAPH COLOPHON -->
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h3>Project Colophon</h3>
+                <p>ART 3041 — AI for Designers Final Experimental Project by <strong>Zoya A</strong>. Reimagining Netflix’s <em>Jo Bachay Hain Sang Samait Lo</em> through 1960s Pakistani Lollywood cinema lithography and historical Mughal/Sindhi architecture.</p>
+            </div>
+            <div class="footer-col">
+                <h3>Lithograph Ink Swatches</h3>
+                <div class="swatch-box">
+                    <div class="color-specimen" onclick="copyHex('#EDE2C8', this)">
+                        <div class="color-dot" style="background: #EDE2C8;"></div>
+                        <span>Paper #EDE2C8</span>
+                    </div>
+                    <div class="color-specimen" onclick="copyHex('#356866', this)">
+                        <div class="color-dot" style="background: #356866;"></div>
+                        <span>Teal #356866</span>
+                    </div>
+                    <div class="color-specimen" onclick="copyHex('#C4422B', this)">
+                        <div class="color-dot" style="background: #C4422B;"></div>
+                        <span>Red #C4422B</span>
+                    </div>
+                    <div class="color-specimen" onclick="copyHex('#D69E49', this)">
+                        <div class="color-dot" style="background: #D69E49;"></div>
+                        <span>Ochre #D69E49</span>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h3>Typography Hierarchy</h3>
+                <table class="specimen-table">
+                    <tr><td>Urdu Calligraphic Title</td><td>Noto Nastaliq Urdu</td></tr>
+                    <tr><td>Hand-Painted Block Title</td><td>Anton Display</td></tr>
+                    <tr><td>Cinema Billing &amp; Badges</td><td>Oswald Semi-Bold</td></tr>
+                    <tr><td>Archival &amp; Blueprint Notes</td><td>Courier Prime</td></tr>
+                </table>
+            </div>
+        </div>
+        <div class="colophon-bottom">
+            <span>Lahore &bull; Karachi &bull; Multan Architectural Key Art Archive</span>
+            <span>ART 3041 Final Interactive Build &copy; 2026</span>
+        </div>
+    </footer>
+
+    <script>
+        const characters = {
+            sikandar: {
+                tier: "Act I • Mohatta Palace Terrace",
+                title: "Sikandar Shehryar",
+                stamp: "Sikandar",
+                role: "Present Generation — Guarded & Solitary",
+                bio: "Shaped by years of emotional exile and unspoken family fractures, Sikandar stands high on the open sandstone terraces—close to the sky yet cut off from the warmth of the courtyard below.",
+                img: "sikandar.jpg",
+                arch: "Inspired by Karachi's Mohatta Palace Jodhpur sandstone scalloped arches and twilight rooftop cupolas, symbolizing distance and introspection.",
+                notes: "Generated with dramatic chiaroscuro rim lighting and hand-painted Lollywood oil-on-canvas brushwork to counter Netflix's flat modern key art.",
+                nextChar: "liza",
+                linkLabel: "Next: Liza (Wazir Khan Jharokha) →"
+            },
+            liza: {
+                tier: "Act II • Wazir Khan Jharokha",
+                title: "Liza",
+                stamp: "Liza",
+                role: "Present Generation — Music & Awakening",
+                bio: "Warm, expressive, and unafraid of feeling deeply, Liza brings color and melody back into Sikandar’s guarded world—framed by vibrant floral tilework and carved wooden balconies.",
+                img: "liza.jpg",
+                arch: "Framed inside a traditional carved wooden jharokha surrounded by 17th-century Wazir Khan Mosque turquoise and cobalt kashi-kari tilework.",
+                notes: "Rich crimson, saffron, and turquoise pigment blocking echoes hand-painted Lahore cinema billboards, leaving clean parchment margins for Urdu-English display typography.",
+                nextChar: "shehryar",
+                linkLabel: "Next: Shehryar (Central Mughal Arch) →"
+            },
+            shehryar: {
+                tier: "Act III • Central Mughal Arch",
+                title: "Shehryar",
+                stamp: "Shehryar",
+                role: "Older Generation — Pride & Silence",
+                bio: "Positioned at the structural center of the haveli, Shehryar embodies the weight of family pride, old wounds, and the rigid symmetry that separates one generation from the next.",
+                img: "shehryar.jpg",
+                arch: "Anchored within a formal cobalt-blue and gold glazed tile Mughal archway representing authority, tradition, and unyielding structure.",
+                notes: "Composed as a centered, theatrical Lollywood character card with deliberate brushstroke texture and restrained palette contrast.",
+                nextChar: "amina",
+                linkLabel: "Next: Amina (Lahore Fort Gate) →"
+            },
+            amina: {
+                tier: "Act IV • Lahore Fort Courtyard Gate",
+                title: "Amina",
+                stamp: "Amina",
+                role: "Ancestral Memory — Grace & Continuity",
+                bio: "Rooted at the ground-floor sandstone gateway where the family's story begins, Amina holds the tenderness, patience, and enduring memory that binds every floor above her.",
+                img: "amina.jpg",
+                arch: "Inspired by Lahore Fort's red sandstone Mughal arches, pietra dura floral marble inlays, and warm brass courtyard lanterns.",
+                notes: "Softened with warm amber lantern glow, antique rose tones, and gold zardosi highlights to evoke classic South Asian literary cinema.",
+                nextChar: "sikandar",
+                linkLabel: "Return to Top: Sikandar →"
+            }
+        };
+
+        let currentActiveChar = 'sikandar';
+
+        function scrollToTier(offset) {
+            const container = document.querySelector('.scrollytell-area');
+            window.scrollTo({
+                top: container.offsetTop + offset - 50,
+                behavior: 'smooth'
+            });
+        }
+
+        window.addEventListener('scroll', () => {
+            const container = document.querySelector('.scrollytell-area');
+            if (!container) return;
+            const scrollPos = window.scrollY - container.offsetTop + 160;
+            const height = container.offsetHeight;
+
+            document.querySelectorAll('.timeline-marker').forEach(el => el.classList.remove('active'));
+
+            if (scrollPos < height * 0.32) {
+                document.getElementById('side-top').classList.add('active');
+            } else if (scrollPos < height * 0.54) {
+                document.getElementById('side-middle-l').classList.add('active');
+            } else if (scrollPos < height * 0.75) {
+                document.getElementById('side-middle-c').classList.add('active');
+            } else {
+                document.getElementById('side-bottom').classList.add('active');
+            }
+        });
+
+        function toggleBlueprintMode() {
+            const container = document.getElementById('haveli-wrapper');
+            const btn = document.getElementById('mode-toggle-btn');
+            const isBlueprint = container.classList.toggle('blueprint-active');
+            btn.classList.toggle('active-mode', isBlueprint);
+            btn.innerText = isBlueprint ? "Cinema Paint View" : "Blueprint Mode View";
+        }
+
+        function openModal(charKey) {
+            currentActiveChar = charKey;
+            const char = characters[charKey];
+            document.getElementById('modal-img').src = char.img;
+            document.getElementById('poster-char-name').innerText = char.stamp;
+            document.getElementById('modal-tier').innerText = char.tier;
+            document.getElementById('modal-title').innerText = char.title;
+            document.getElementById('modal-role').innerText = char.role;
+            document.getElementById('modal-bio').innerText = char.bio;
+            document.getElementById('process-arch').innerText = char.arch;
+            document.getElementById('process-notes').innerText = char.notes;
+            document.getElementById('rel-link').innerText = char.linkLabel;
+
+            document.getElementById('process-box').classList.remove('active');
+            document.getElementById('process-btn').innerText = "+ Behind the Art & AI Process";
+            document.getElementById('char-modal').classList.add('active');
+        }
+
+        function closeModal() {
+            document.getElementById('char-modal').classList.remove('active');
+        }
+
+        function navigateFamily() {
+            openModal(characters[currentActiveChar].nextChar);
+        }
+
+        function toggleProcess() {
+            const box = document.getElementById('process-box');
+            const btn = document.getElementById('process-btn');
+            const isOpen = box.classList.toggle('active');
+            btn.innerText = isOpen ? "− Hide Design Process" : "+ Behind the Art & AI Process";
+        }
+
+        function copyHex(hex, el) {
+            navigator.clipboard.writeText(hex);
+            const label = el.querySelector('span');
+            const original = label.innerText;
+            label.innerText = "Copied " + hex;
+            setTimeout(() => label.innerText = original, 1200);
+        }
+
+        /* ---------------- VINTAGE TICKET CANVAS GENERATOR ---------------- */
+        function drawTicket() {
+            const canvas = document.getElementById('ticket-canvas');
+            const ctx = canvas.getContext('2d');
+            const guest = (document.getElementById('guest-name').value || "SPECIAL GUEST").toUpperCase();
+            const paletteKey = document.getElementById('ticket-palette').value;
+            const tierText = document.getElementById('ticket-dedication').value;
+
+            const palettes = {
+                intezar: { bg: "#EDE2C8", primary: "#C4422B", secondary: "#356866", ink: "#1C2529", accent: "#D69E49" },
+                badnam:  { bg: "#222930", primary: "#D69E49", secondary: "#C4422B", ink: "#F4EAD4", accent: "#75A39E" },
+                lahore:  { bg: "#F2E6D0", primary: "#1F4E78", secondary: "#B84A39", ink: "#1A1E24", accent: "#C9963B" }
+            };
+
+            const p = palettes[paletteKey];
+
+            // Paper fill
+            ctx.fillStyle = p.bg;
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            // Outer & inner lithograph frames
+            ctx.strokeStyle = p.primary;
+            ctx.lineWidth = 8;
+            ctx.strokeRect(8, 8, canvas.width - 16, canvas.height - 16);
+
+            ctx.strokeStyle = p.ink;
+            ctx.lineWidth = 2;
+            ctx.strokeRect(18, 18, canvas.width - 36, canvas.height - 36);
+
+            // Perforated stub line
+            ctx.save();
+            ctx.setLineDash([6, 6]);
+            ctx.strokeStyle = p.secondary;
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(490, 20);
+            ctx.lineTo(490, canvas.height - 20);
+            ctx.stroke();
+            ctx.restore();
+
+            // Left Main Ticket Content
+            ctx.fillStyle = p.secondary;
+            ctx.font = "bold 13px 'Oswald', sans-serif";
+            ctx.fillText("NETFLIX PAKISTAN ORIGINALS  •  SPECIAL SCREENING PASS", 36, 48);
+
+            ctx.fillStyle = p.primary;
+            ctx.font = "33px 'Anton', sans-serif";
+            ctx.fillText("JO BACHAY HAIN SANG SAMAIT LO", 36, 96, 430);
+
+            ctx.fillStyle = p.ink;
+            ctx.font = "bold 14px 'Courier Prime', monospace";
+            ctx.fillText("BASED ON THE NOVEL BY FARHAT ISHTIAQ", 36, 128);
+
+            // Tier badge bar
+            ctx.fillStyle = p.secondary;
+            ctx.fillRect(36, 146, 430, 28);
+            ctx.fillStyle = p.bg;
+            ctx.font = "bold 13px 'Oswald', sans-serif";
+            ctx.fillText(tierText, 48, 165);
+
+            // Guest line
+            ctx.fillStyle = p.ink;
+            ctx.font = "13px 'Courier Prime', monospace";
+            ctx.fillText("ADMIT ONE:", 36, 206);
+            ctx.fillStyle = p.primary;
+            ctx.font = "bold 22px 'Oswald', sans-serif";
+            ctx.fillText(guest, 125, 208);
+
+            ctx.fillStyle = p.ink;
+            ctx.font = "12px 'Courier Prime', monospace";
+            ctx.fillText("LAHORE ROYAL CINEMA  |  DECEMBER 2026  |  BALCONY BOX A", 36, 246);
+
+            // Right Stub Content
+            ctx.fillStyle = p.primary;
+            ctx.font = "bold 16px 'Oswald', sans-serif";
+            ctx.fillText("ADMIT ONE", 535, 68);
+
+            ctx.fillStyle = p.ink;
+            ctx.font = "bold 13px 'Courier Prime', monospace";
+            ctx.fillText("ROW: HAVELI", 535, 110);
+            ctx.fillText("SEAT: 1966", 535, 134);
+            ctx.fillText("NO: 0412-JB", 535, 158);
+
+            ctx.fillStyle = p.accent;
+            ctx.fillRect(525, 185, 120, 62);
+            ctx.strokeStyle = p.ink;
+            ctx.strokeRect(525, 185, 120, 62);
+            ctx.fillStyle = p.ink;
+            ctx.font = "bold 14px 'Anton', sans-serif";
+            ctx.fillText("LITHOGRAPH", 545, 212);
+            ctx.fillText("EDITION", 558, 232);
+        }
+
+        function downloadTicket() {
+            const canvas = document.getElementById('ticket-canvas');
+            const link = document.createElement('a');
+            link.download = 'jo-bachay-premiere-pass.png';
+            link.href = canvas.toDataURL('image/png');
+            link.click();
+        }
+
+        window.addEventListener('click', (e) => {
+            if (e.target === document.getElementById('char-modal')) closeModal();
+        });
+
+        window.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeModal();
+        });
+
+        window.addEventListener('DOMContentLoaded', drawTicket);
+    </script>
+</body>
+</html>
