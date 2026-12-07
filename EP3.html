@@ -1,0 +1,2559 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jo Bachay Hain Sang Samait Lo — Netflix Premiere Interactive Experience</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Noto+Nastaliq+Urdu:wght@700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --litho-paper: #EDE2C8;
+            --litho-paper-dark: #DFD0B0;
+            --litho-teal: #356866;
+            --litho-teal-light: #75A39E;
+            --litho-red: #C4422B;
+            --litho-ink: #1C2529;
+            --litho-ochre: #D69E49;
+            --blueprint-blue: #1A344A;
+            --blueprint-line: #5296A8;
+            --font-display: 'Oswald', sans-serif;
+            --font-body: 'Courier Prime', monospace;
+            --font-urdu: 'Noto Nastaliq Urdu', serif;
+        }
+
+        * { box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: var(--litho-paper);
+            background-image:
+                radial-gradient(rgba(28, 37, 41, 0.05) 1.5px, transparent 0),
+                linear-gradient(180deg, #E5D7B8 0%, #EFE5CE 50%, #E2D2B2 100%);
+            background-size: 24px 24px, 100% 100%;
+            color: var(--litho-ink);
+            font-family: var(--font-body);
+            border: 14px solid var(--litho-red);
+            min-height: 100vh;
+        }
+
+        /* ---------------- PREMIERE MARQUEE BAR ---------------- */
+        .premiere-bar {
+            background: var(--litho-ink);
+            color: var(--litho-paper);
+            padding: 10px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            border-bottom: 3px solid var(--litho-ochre);
+            font-family: var(--font-display);
+            font-size: 0.85rem;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            position: sticky;
+            top: 0;
+            z-index: 50;
+        }
+
+        .premiere-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--litho-ochre);
+            font-weight: 700;
+        }
+
+        .live-dot {
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            background: var(--litho-red);
+            animation: blinkDot 1.4s infinite;
+        }
+
+        @keyframes blinkDot {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.35; transform: scale(0.8); }
+        }
+
+        .top-tools {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .tool-pill {
+            background: var(--litho-teal);
+            color: #FFF9EB;
+            border: 1.5px solid var(--litho-ochre);
+            padding: 5px 13px;
+            font-family: var(--font-display);
+            font-size: 0.8rem;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .tool-pill:hover { background: var(--litho-red); }
+        .tool-pill.active {
+            background: var(--litho-ochre);
+            color: var(--litho-ink);
+            font-weight: 700;
+        }
+
+        /* ---------------- HEADER ---------------- */
+        header {
+            max-width: 1100px;
+            margin: 28px auto 24px;
+            padding: 28px 24px 32px;
+            text-align: center;
+            border-top: 6px double var(--litho-ink);
+            border-bottom: 6px double var(--litho-ink);
+            background: rgba(255, 250, 238, 0.58);
+        }
+
+        .studio-credit {
+            font-family: var(--font-display);
+            font-size: 0.98rem;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: var(--litho-teal);
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .studio-sub {
+            font-family: var(--font-body);
+            font-style: italic;
+            font-size: 1rem;
+            color: var(--litho-red);
+            margin-bottom: 8px;
+        }
+
+        .urdu-title {
+            font-family: var(--font-urdu);
+            font-size: clamp(2.1rem, 5vw, 3.1rem);
+            line-height: 2.15;
+            margin: 0 0 8px;
+            color: var(--litho-ink);
+            text-shadow: 2px 2px 0px var(--litho-ochre);
+        }
+
+        h1 {
+            font-family: var(--font-display);
+            font-size: clamp(2.5rem, 5.8vw, 4.7rem);
+            font-weight: 700;
+            letter-spacing: 3px;
+            line-height: 1.04;
+            text-transform: uppercase;
+            color: var(--litho-red);
+            margin: 0 0 10px;
+            -webkit-text-stroke: 1.5px var(--litho-ink);
+            text-shadow: 5px 5px 0px var(--litho-ink), 7px 7px 0px var(--litho-teal-light);
+        }
+
+        .english-subtitle {
+            font-family: var(--font-display);
+            font-size: 1.15rem;
+            font-weight: 600;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--litho-ink);
+            margin-bottom: 14px;
+        }
+
+        .hook-quote {
+            max-width: 760px;
+            margin: 0 auto 16px;
+            font-family: var(--font-body);
+            font-size: 0.98rem;
+            font-style: italic;
+            line-height: 1.6;
+            color: var(--litho-ink);
+        }
+
+        .billing-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            border-top: 2px solid var(--litho-teal);
+            padding-top: 12px;
+            margin-top: 10px;
+            font-family: var(--font-display);
+            font-size: 0.88rem;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: var(--litho-teal);
+        }
+
+        .billing-row span strong { color: var(--litho-ink); }
+
+        /* ---------------- HERO ENSEMBLE POSTER + MANIFESTO ---------------- */
+        .showcase-grid {
+            display: grid;
+            grid-template-columns: 430px 1fr;
+            max-width: 1100px;
+            margin: 0 auto 44px;
+            gap: 32px;
+            padding: 0 20px;
+            align-items: stretch;
+        }
+
+        .showcase-poster {
+            border: 4px solid var(--litho-ink);
+            box-shadow: 10px 10px 0 var(--litho-teal), 14px 14px 0 var(--litho-ink);
+            position: relative;
+            background: var(--litho-paper-dark);
+            aspect-ratio: 2 / 3;
+            overflow: hidden;
+        }
+
+        .showcase-poster img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .poster-pin {
+            position: absolute;
+            transform: translate(-50%, -50%);
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            background: rgba(196, 66, 43, 0.92);
+            border: 2.5px solid var(--litho-paper);
+            outline: 2px solid var(--litho-ink);
+            color: var(--litho-paper);
+            font-family: var(--font-display);
+            font-size: 0.78rem;
+            font-weight: 700;
+            cursor: pointer;
+            z-index: 6;
+            transition: transform 0.2s, background 0.2s;
+            animation: stampPulse 2.4s infinite;
+        }
+
+        .poster-pin:hover {
+            transform: translate(-50%, -50%) scale(1.22);
+            background: var(--litho-teal);
+        }
+
+        .poster-pin .pin-tip {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--litho-paper);
+            color: var(--litho-ink);
+            border: 2px solid var(--litho-ink);
+            box-shadow: 3px 3px 0 var(--litho-red);
+            padding: 3px 9px;
+            font-family: var(--font-display);
+            font-size: 0.75rem;
+            letter-spacing: 1px;
+            white-space: nowrap;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.2s;
+        }
+
+        .poster-pin:hover .pin-tip { opacity: 1; }
+
+        #pin-shehryar { top: 24%; left: 49%; }
+        #pin-amina    { top: 58%; left: 31%; }
+        #pin-sikandar { top: 52%; left: 61%; }
+        #pin-liza     { top: 58%; left: 84%; }
+
+        .poster-hero-header,
+        .poster-hero-footer {
+            position: absolute;
+            left: 0;
+            right: 0;
+            text-align: center;
+            background: rgba(237, 226, 200, 0.9);
+            padding: 6px 14px;
+            border-top: 1px solid rgba(28, 37, 41, 0.25);
+            border-bottom: 1px solid rgba(28, 37, 41, 0.25);
+            z-index: 4;
+            pointer-events: none;
+        }
+
+        .poster-hero-header { top: 2%; }
+        .poster-hero-footer { bottom: 2%; }
+
+        .poster-hero-header .urdu-stamp {
+            font-family: var(--font-urdu);
+            font-size: 1rem;
+            color: var(--litho-ink);
+            line-height: 1.6;
+            display: block;
+        }
+
+        .poster-hero-header .en-stamp {
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: 0.98rem;
+            letter-spacing: 2px;
+            color: var(--litho-red);
+            -webkit-text-stroke: 0.5px var(--litho-ink);
+        }
+
+        .poster-hero-footer .billing {
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: 1.25rem;
+            letter-spacing: 2px;
+            color: var(--litho-teal);
+            -webkit-text-stroke: 0.5px var(--litho-ink);
+            text-transform: uppercase;
+        }
+
+        .poster-hero-footer .sub-billing {
+            font-family: var(--font-display);
+            font-size: 0.72rem;
+            color: var(--litho-ink);
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            font-weight: 700;
+        }
+
+        .manifesto-panel {
+            background: rgba(255, 250, 238, 0.58);
+            border: 4px solid var(--litho-ink);
+            padding: 30px 32px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-shadow: 10px 10px 0 rgba(196, 66, 43, 0.25);
+        }
+
+        .manifesto-panel h3 {
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: 1.45rem;
+            color: var(--litho-red);
+            margin: 0 0 12px;
+            border-bottom: 2px solid var(--litho-ink);
+            padding-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .manifesto-panel p {
+            font-family: var(--font-body);
+            font-size: 0.96rem;
+            line-height: 1.62;
+            margin: 0 0 12px;
+        }
+
+        .story-pillars {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin: 10px 0 14px;
+        }
+
+        .pillar-card {
+            background: var(--litho-paper-dark);
+            border: 1.5px solid var(--litho-ink);
+            padding: 10px;
+            text-align: center;
+        }
+
+        .pillar-card strong {
+            display: block;
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: 1.2rem;
+            color: var(--litho-teal);
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .pillar-card span {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            font-family: var(--font-display);
+            letter-spacing: 1px;
+        }
+
+        .quick-jump-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            padding-top: 14px;
+            border-top: 1.5px dashed var(--litho-teal);
+        }
+
+        .jump-btn {
+            background: var(--litho-teal);
+            color: var(--litho-paper);
+            text-decoration: none;
+            padding: 9px 15px;
+            border: 2px solid var(--litho-ink);
+            box-shadow: 3px 3px 0 var(--litho-ink);
+            font-family: var(--font-display);
+            font-weight: 600;
+            font-size: 0.84rem;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+            transition: 0.2s;
+            cursor: pointer;
+        }
+
+        .jump-btn.primary { background: var(--litho-red); }
+        .jump-btn:hover { transform: translateY(-2px); }
+
+        /* ---------------- ARCHIVAL MAGNIFYING LOUPE ---------------- */
+        .loupe-lens {
+            position: fixed;
+            width: 170px;
+            height: 170px;
+            border-radius: 50%;
+            border: 4px solid var(--litho-ochre);
+            outline: 3px solid var(--litho-ink);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55), inset 0 0 18px rgba(28, 37, 41, 0.35);
+            pointer-events: none;
+            display: none;
+            z-index: 90;
+            background-repeat: no-repeat;
+        }
+
+        /* ---------------- LIVING HAVELI SCROLLYTELLER ---------------- */
+        .stage-wrapper {
+            padding: 44px 16px 80px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background: rgba(28, 37, 41, 0.03);
+            border-top: 4px double var(--litho-ink);
+            border-bottom: 4px double var(--litho-ink);
+        }
+
+        .nav-controls {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 26px;
+            align-items: center;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .instruction-banner {
+            background: var(--litho-teal);
+            color: #FFF8E7;
+            border: 2px solid var(--litho-ink);
+            box-shadow: 3px 3px 0px var(--litho-ink);
+            padding: 8px 18px;
+            font-family: var(--font-display);
+            font-size: 0.88rem;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+
+        .blueprint-toggle {
+            background: var(--litho-ochre);
+            color: var(--litho-ink);
+            border: 2px solid var(--litho-ink);
+            box-shadow: 3px 3px 0px var(--litho-ink);
+            padding: 8px 16px;
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: 0.86rem;
+            letter-spacing: 1.3px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .blueprint-toggle:hover {
+            background: var(--litho-red);
+            color: var(--litho-paper);
+        }
+
+        .blueprint-toggle.active-mode {
+            background: var(--blueprint-blue);
+            color: #fff;
+            border-color: var(--blueprint-line);
+            box-shadow: 3px 3px 0px var(--blueprint-line);
+        }
+
+        .scrollytell-area {
+            display: grid;
+            grid-template-columns: 260px 1fr;
+            max-width: 1060px;
+            width: 100%;
+            gap: 30px;
+            position: relative;
+        }
+
+        /* ---------------- STORY ACTS SIDEBAR DIRECTOR ---------------- */
+        .timeline-sidebar {
+            position: sticky;
+            top: 64px;
+            height: fit-content;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            padding: 16px;
+            background: rgba(255, 250, 238, 0.9);
+            border: 3px solid var(--litho-ink);
+            box-shadow: 6px 6px 0 var(--litho-teal);
+        }
+
+        .sidebar-header {
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: 0.84rem;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: var(--litho-ink);
+            border-bottom: 2px solid var(--litho-ink);
+            padding-bottom: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .tour-btn {
+            background: var(--litho-red);
+            color: var(--litho-paper);
+            border: 1.5px solid var(--litho-ink);
+            padding: 4px 9px;
+            font-family: var(--font-display);
+            font-size: 0.74rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            cursor: pointer;
+        }
+
+        .tour-btn:hover { background: var(--litho-teal); }
+
+        .timeline-marker {
+            font-family: var(--font-display);
+            font-size: 0.88rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: var(--litho-teal);
+            cursor: pointer;
+            transition: all 0.25s;
+            padding: 8px 10px;
+            border-left: 3px solid transparent;
+        }
+
+        .timeline-marker.active {
+            color: var(--litho-red);
+            border-left: 4px solid var(--litho-red);
+            background: var(--litho-paper-dark);
+            font-weight: 700;
+        }
+
+        .timeline-marker span {
+            display: block;
+            font-family: var(--font-body);
+            font-size: 0.72rem;
+            text-transform: none;
+            color: var(--litho-ink);
+            margin-top: 3px;
+            font-weight: 400;
+        }
+
+        .act-preview-box {
+            margin-top: 4px;
+            padding: 11px;
+            background: var(--litho-ink);
+            color: var(--litho-paper);
+            border: 1.5px solid var(--litho-ochre);
+            font-family: var(--font-body);
+            font-size: 0.76rem;
+            line-height: 1.45;
+        }
+
+        .act-preview-box strong {
+            display: block;
+            font-family: var(--font-display);
+            color: var(--litho-ochre);
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 4px;
+            font-size: 0.84rem;
+        }
+
+        .act-open-btn {
+            margin-top: 9px;
+            width: 100%;
+            background: var(--litho-ochre);
+            color: var(--litho-ink);
+            border: none;
+            padding: 6px 8px;
+            font-family: var(--font-display);
+            font-size: 0.76rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            cursor: pointer;
+        }
+
+        .act-open-btn:hover { background: var(--litho-red); color: var(--litho-paper); }
+
+        .haveli-container {
+            position: relative;
+            width: 100%;
+            background: var(--litho-paper-dark);
+            border: 4px solid var(--litho-ink);
+            box-shadow: 12px 12px 0px var(--litho-teal), 16px 16px 0px var(--litho-ink);
+            overflow: hidden;
+            transition: all 0.4s ease;
+        }
+
+        .haveli-image {
+            width: 100%;
+            display: block;
+            filter: contrast(1.05) saturate(0.95);
+            transition: opacity 0.4s ease, filter 0.4s ease;
+        }
+
+        .haveli-spotlight {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            z-index: 3;
+            opacity: 0;
+            transition: opacity 0.4s ease, background 0.4s ease;
+        }
+
+        .haveli-spotlight.active { opacity: 1; }
+
+        /* ---------------- RELATIONSHIP TENSION SVG THREADS ---------------- */
+        .tension-svg {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 4;
+        }
+
+        .tension-line {
+            stroke: var(--litho-ochre);
+            stroke-width: 0.55;
+            stroke-dasharray: 2 1.5;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            filter: drop-shadow(0 0 2px rgba(0, 0, 0, 0.8));
+        }
+
+        .tension-line.visible {
+            opacity: 0.95;
+            animation: dashFlow 12s linear infinite;
+        }
+
+        @keyframes dashFlow {
+            to { stroke-dashoffset: -40; }
+        }
+
+        .tension-pill {
+            position: absolute;
+            transform: translate(-50%, -50%);
+            background: var(--litho-ink);
+            color: var(--litho-ochre);
+            border: 1.5px solid var(--litho-ochre);
+            padding: 4px 10px;
+            font-family: var(--font-display);
+            font-size: 0.74rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            white-space: nowrap;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.25s ease, transform 0.25s ease;
+            z-index: 6;
+            box-shadow: 3px 3px 0 var(--litho-red);
+        }
+
+        .tension-pill.visible {
+            opacity: 1;
+            transform: translate(-50%, -54%);
+        }
+
+        /* Ambient Lantern Glows */
+        .lantern-glow {
+            position: absolute;
+            width: 74px;
+            height: 74px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(245, 195, 90, 0.48) 0%, rgba(245, 195, 90, 0) 70%);
+            pointer-events: none;
+            mix-blend-mode: screen;
+            animation: lanternPulse 3.2s infinite ease-in-out;
+            z-index: 2;
+        }
+
+        @keyframes lanternPulse {
+            0%, 100% { transform: scale(0.95); opacity: 0.55; }
+            50% { transform: scale(1.2); opacity: 0.95; }
+        }
+
+        .haveli-container.blueprint-active .lantern-glow,
+        .haveli-container.map-active .lantern-glow { display: none; }
+
+        /* ---------------- BLUEPRINT MODE ---------------- */
+        .haveli-container.blueprint-active {
+            background: var(--blueprint-blue);
+            border-color: var(--blueprint-line);
+            box-shadow: 12px 12px 0px rgba(0,0,0,0.4), 16px 16px 0px var(--blueprint-line);
+        }
+
+        .haveli-container.blueprint-active .haveli-image {
+            opacity: 0.14;
+            filter: grayscale(1) invert(0.85) brightness(0.65);
+        }
+
+        .blueprint-overlay {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+            background-image:
+                linear-gradient(rgba(82, 150, 168, 0.2) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(82, 150, 168, 0.2) 1px, transparent 1px);
+            background-size: 22px 22px;
+            z-index: 2;
+        }
+
+        .haveli-container.blueprint-active .blueprint-overlay { opacity: 1; }
+
+        .blueprint-label {
+            position: absolute;
+            color: #9EE2F5;
+            font-family: var(--font-body);
+            font-weight: bold;
+            font-size: 0.74rem;
+            border: 1px dashed var(--blueprint-line);
+            padding: 5px 9px;
+            pointer-events: none;
+            display: none;
+            z-index: 3;
+            background: rgba(18, 38, 56, 0.9);
+        }
+
+        .haveli-container.blueprint-active .blueprint-label { display: block; }
+
+        #label-top      { top: 11%; left: 6%; }
+        #label-middle-l { top: 34%; left: 4%; }
+        #label-middle-c { top: 53%; right: 4%; }
+        #label-bottom   { bottom: 7%; left: 6%; }
+
+        /* ---------------- GENERATIONAL FAMILY MAP OVERLAY ---------------- */
+        .family-map-layer {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.35s ease;
+            z-index: 8;
+            background: rgba(18, 24, 28, 0.62);
+        }
+
+        .haveli-container.map-active .family-map-layer {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .haveli-container.map-active .hotspot {
+            display: none;
+        }
+
+        .map-svg {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        .bloodline {
+            stroke: rgba(237, 226, 200, 0.5);
+            stroke-width: 0.5;
+            fill: none;
+            transition: stroke 0.25s, stroke-width 0.25s;
+        }
+
+        .bloodline.romance {
+            stroke-dasharray: 1.4 1.2;
+            stroke: rgba(214, 158, 73, 0.78);
+        }
+
+        .bloodline.highlight {
+            stroke: #FF6B52;
+            stroke-width: 0.95;
+            filter: drop-shadow(0 0 3px rgba(255, 107, 82, 0.9));
+        }
+
+        .gen-band-label {
+            position: absolute;
+            left: 14px;
+            background: rgba(28, 37, 41, 0.92);
+            color: var(--litho-ochre);
+            border: 1px solid var(--litho-ochre);
+            padding: 3px 9px;
+            font-family: var(--font-display);
+            font-size: 0.7rem;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            pointer-events: none;
+        }
+
+        .map-legend-pill {
+            position: absolute;
+            top: 12px;
+            right: 14px;
+            background: rgba(28, 37, 41, 0.92);
+            color: var(--litho-paper);
+            border: 1px solid var(--litho-ochre);
+            padding: 4px 10px;
+            font-family: var(--font-body);
+            font-size: 0.68rem;
+            pointer-events: none;
+        }
+
+        .map-node {
+            position: absolute;
+            transform: translate(-50%, -50%);
+            background: var(--litho-paper);
+            color: var(--litho-ink);
+            border: 2px solid var(--litho-ink);
+            box-shadow: 3px 3px 0 var(--litho-teal);
+            padding: 4px 10px;
+            font-family: var(--font-display);
+            font-size: 0.76rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: transform 0.2s, background 0.2s, color 0.2s;
+            z-index: 9;
+        }
+
+        .map-node:hover,
+        .map-node.selected {
+            transform: translate(-50%, -50%) scale(1.12);
+            background: var(--litho-ochre);
+            color: var(--litho-ink);
+            box-shadow: 3px 3px 0 var(--litho-red);
+        }
+
+        .map-node.has-poster {
+            background: var(--litho-red);
+            color: var(--litho-paper);
+            border-color: var(--litho-paper);
+            outline: 2px solid var(--litho-ink);
+        }
+
+        .map-node.has-poster:hover {
+            background: var(--litho-teal);
+        }
+
+        .map-info-drawer {
+            position: absolute;
+            bottom: 16px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: min(92%, 560px);
+            background: var(--litho-paper);
+            color: var(--litho-ink);
+            border: 3px solid var(--litho-ink);
+            box-shadow: 6px 6px 0 var(--litho-red);
+            padding: 14px 18px;
+            display: none;
+            z-index: 12;
+        }
+
+        .map-info-drawer.visible { display: block; }
+
+        .map-drawer-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1.5px solid var(--litho-teal);
+            padding-bottom: 5px;
+            margin-bottom: 6px;
+        }
+
+        .map-drawer-top strong {
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: 1.25rem;
+            letter-spacing: 1.5px;
+            color: var(--litho-red);
+            text-transform: uppercase;
+        }
+
+        .map-drawer-tag {
+            font-family: var(--font-display);
+            font-size: 0.74rem;
+            background: var(--litho-teal);
+            color: var(--litho-paper);
+            padding: 2px 8px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .map-drawer-desc {
+            font-family: var(--font-body);
+            font-size: 0.85rem;
+            line-height: 1.48;
+            margin: 0;
+        }
+
+        .map-drawer-poster-btn {
+            margin-top: 8px;
+            background: var(--litho-ochre);
+            border: 1.5px solid var(--litho-ink);
+            padding: 5px 12px;
+            font-family: var(--font-display);
+            font-size: 0.78rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+        }
+
+        .map-drawer-poster-btn:hover {
+            background: var(--litho-red);
+            color: var(--litho-paper);
+        }
+
+        /* ---------------- PALACE STAR HOTSPOTS ---------------- */
+        .hotspot {
+            position: absolute;
+            transform: translate(-50%, -50%);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: rgba(196, 66, 43, 0.95);
+            border: 3.5px solid var(--litho-paper);
+            outline: 2px solid var(--litho-ink);
+            cursor: pointer;
+            transition: transform 0.25s ease, background 0.25s ease;
+            animation: stampPulse 2.4s infinite;
+            z-index: 7;
+        }
+
+        .hotspot::after {
+            content: '★';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -51%);
+            color: var(--litho-paper);
+            font-size: 1.15rem;
+        }
+
+        @keyframes stampPulse {
+            0% { box-shadow: 0 0 0 0 rgba(196, 66, 43, 0.8); }
+            70% { box-shadow: 0 0 0 16px rgba(196, 66, 43, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(196, 66, 43, 0); }
+        }
+
+        .hotspot:hover {
+            transform: translate(-50%, -50%) scale(1.22);
+            background: var(--litho-teal);
+        }
+
+        .haveli-container.blueprint-active .hotspot {
+            background: var(--blueprint-line);
+            border-color: var(--blueprint-blue);
+            outline-color: #9EE2F5;
+        }
+
+        #sikandar-btn { top: 27%; left: 50%; }
+        #liza-btn     { top: 44%; left: 21%; }
+        #shehryar-btn { top: 61%; left: 50%; }
+        #amina-btn    { top: 83%; left: 50%; }
+
+        .hotspot-label {
+            position: absolute;
+            bottom: 58px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--litho-paper);
+            color: var(--litho-ink);
+            padding: 6px 14px;
+            border: 2.5px solid var(--litho-ink);
+            box-shadow: 4px 4px 0px var(--litho-red);
+            font-family: var(--font-display);
+            font-size: 0.88rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            white-space: nowrap;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.25s ease;
+        }
+
+        .hotspot:hover .hotspot-label { opacity: 1; }
+
+        /* ---------------- VINTAGE TICKET STUDIO ---------------- */
+        .ticket-studio {
+            max-width: 1100px;
+            margin: 48px auto 20px;
+            padding: 0 20px;
+        }
+
+        .studio-box {
+            background: rgba(255, 250, 238, 0.6);
+            border: 4px solid var(--litho-ink);
+            box-shadow: 10px 10px 0 var(--litho-ochre), 14px 14px 0 var(--litho-ink);
+            padding: 32px;
+        }
+
+        .studio-box h2 {
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: 2.1rem;
+            letter-spacing: 2px;
+            color: var(--litho-teal);
+            -webkit-text-stroke: 0.6px var(--litho-ink);
+            margin: 0 0 6px;
+            text-transform: uppercase;
+        }
+
+        .studio-desc {
+            font-family: var(--font-body);
+            font-size: 0.95rem;
+            margin: 0 0 24px;
+            color: var(--litho-ink);
+        }
+
+        .ticket-grid {
+            display: grid;
+            grid-template-columns: 320px 1fr;
+            gap: 28px;
+            align-items: center;
+        }
+
+        .ticket-controls label {
+            display: block;
+            font-family: var(--font-display);
+            font-size: 0.82rem;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: var(--litho-red);
+            margin-bottom: 5px;
+            font-weight: 700;
+        }
+
+        .ticket-controls input,
+        .ticket-controls select {
+            width: 100%;
+            padding: 9px 12px;
+            margin-bottom: 14px;
+            background: #FFFDF7;
+            border: 2px solid var(--litho-ink);
+            font-family: var(--font-body);
+            font-size: 0.9rem;
+            color: var(--litho-ink);
+        }
+
+        .download-ticket-btn {
+            width: 100%;
+            padding: 12px 16px;
+            background: var(--litho-red);
+            color: var(--litho-paper);
+            border: 2.5px solid var(--litho-ink);
+            box-shadow: 4px 4px 0 var(--litho-ink);
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: 0.95rem;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .download-ticket-btn:hover { background: var(--litho-teal); }
+
+        .ticket-canvas-wrap {
+            display: flex;
+            justify-content: center;
+            background: var(--litho-paper-dark);
+            border: 2px dashed var(--litho-ink);
+            padding: 20px;
+        }
+
+        #ticket-canvas {
+            max-width: 100%;
+            height: auto;
+            box-shadow: 6px 6px 0 rgba(28, 37, 41, 0.35);
+        }
+
+        /* ---------------- DRAMATIC CHARACTER DOSSIER MODAL (STRICTLY 2 FONTS) ---------------- */
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(28, 37, 41, 0.92);
+            z-index: 100;
+            justify-content: center;
+            align-items: center;
+            padding: 24px;
+            backdrop-filter: blur(5px);
+        }
+
+        .modal.active { display: flex; }
+
+        .modal-content {
+            background: var(--litho-paper);
+            border: 5px solid var(--litho-ink);
+            box-shadow: 12px 12px 0px var(--litho-red);
+            max-width: 1020px;
+            width: 100%;
+            display: grid;
+            grid-template-columns: 420px 1fr;
+            position: relative;
+            max-height: 94vh;
+            overflow: hidden;
+            transition: background 0.35s ease, color 0.35s ease;
+        }
+
+        .modal-content.secret-mode {
+            background: #1A1415;
+            color: #F4EAD4;
+            border-color: var(--litho-ochre);
+            box-shadow: 12px 12px 0px var(--litho-ochre);
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 10px; right: 14px;
+            background: var(--litho-red);
+            color: var(--litho-paper);
+            border: 2px solid var(--litho-ink);
+            width: 36px; height: 36px;
+            font-family: var(--font-display);
+            font-size: 1.5rem; font-weight: 700;
+            cursor: pointer; z-index: 10;
+            line-height: 1;
+        }
+
+        .poster-stage {
+            perspective: 1000px;
+            background: var(--litho-paper-dark);
+            border-right: 4px solid var(--litho-ink);
+            display: flex;
+            align-items: stretch;
+        }
+
+        .poster-frame {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 2 / 3;
+            overflow: hidden;
+            transform-style: preserve-3d;
+            transition: transform 0.15s ease-out;
+        }
+
+        .poster-frame img {
+            width: 100%; height: 100%;
+            object-fit: cover; display: block;
+        }
+
+        .poster-sheen {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            background: radial-gradient(circle at 50% 50%, rgba(255, 224, 150, 0.28), transparent 65%);
+            opacity: 0;
+            transition: opacity 0.25s;
+            mix-blend-mode: screen;
+        }
+
+        .poster-frame:hover .poster-sheen { opacity: 1; }
+
+        .poster-top-type,
+        .poster-bottom-type {
+            position: absolute;
+            left: 0; right: 0;
+            text-align: center;
+            pointer-events: none;
+            background: rgba(237, 226, 200, 0.92);
+            padding: 6px 14px;
+            border-top: 1px solid rgba(28, 37, 41, 0.25);
+            border-bottom: 1px solid rgba(28, 37, 41, 0.25);
+        }
+
+        .poster-top-type { top: 2.5%; }
+        .poster-bottom-type { bottom: 2.5%; }
+
+        .poster-top-type .mini-urdu {
+            font-family: var(--font-urdu);
+            font-size: 0.95rem; color: var(--litho-ink);
+            line-height: 1.5; display: block;
+        }
+
+        .poster-top-type .mini-eng {
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: 0.88rem; letter-spacing: 1.5px;
+            color: var(--litho-red); -webkit-text-stroke: 0.4px var(--litho-ink);
+            text-transform: uppercase;
+        }
+
+        .poster-bottom-type .char-stamp {
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: 1.4rem; letter-spacing: 2px;
+            color: var(--litho-teal); -webkit-text-stroke: 0.6px var(--litho-ink);
+            text-shadow: 2px 2px 0px var(--litho-paper);
+            text-transform: uppercase;
+        }
+
+        .modal-info {
+            padding: 32px 36px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .modal-top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 10px;
+            padding-right: 34px;
+        }
+
+        .tier-badge {
+            display: inline-block;
+            font-family: var(--font-display);
+            font-weight: 600;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            background: var(--litho-teal);
+            color: var(--litho-paper);
+            padding: 3px 10px;
+            border: 1.5px solid var(--litho-ink);
+        }
+
+        .motif-btn {
+            background: var(--litho-ochre);
+            color: var(--litho-ink);
+            border: 1.5px solid var(--litho-ink);
+            padding: 3px 10px;
+            font-family: var(--font-display);
+            font-size: 0.78rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            cursor: pointer;
+            font-weight: 700;
+        }
+
+        .motif-btn:hover { background: var(--litho-red); color: var(--litho-paper); }
+
+        .modal-character {
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: 2.55rem; letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--litho-red); -webkit-text-stroke: 1.2px var(--litho-ink);
+            text-shadow: 3px 3px 0px var(--litho-ochre);
+            margin: 0 0 4px;
+            line-height: 1.05;
+        }
+
+        .modal-content.secret-mode .modal-character {
+            color: var(--litho-ochre);
+            -webkit-text-stroke: 0;
+            text-shadow: 2px 2px 0 var(--litho-red);
+        }
+
+        .modal-role {
+            font-family: var(--font-display);
+            font-weight: 600;
+            font-size: 0.98rem; text-transform: uppercase;
+            letter-spacing: 1.5px; color: var(--litho-teal);
+            margin-bottom: 14px;
+        }
+
+        .modal-content.secret-mode .modal-role { color: var(--litho-teal-light); }
+
+        .truth-tabs {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            margin-bottom: 14px;
+        }
+
+        .truth-tab {
+            padding: 8px 10px;
+            border: 2px solid var(--litho-ink);
+            background: var(--litho-paper-dark);
+            color: var(--litho-ink);
+            font-family: var(--font-display);
+            font-size: 0.84rem;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+            cursor: pointer;
+            font-weight: 700;
+            transition: 0.2s;
+        }
+
+        .truth-tab.active {
+            background: var(--litho-red);
+            color: var(--litho-paper);
+        }
+
+        .modal-content.secret-mode .truth-tab {
+            border-color: var(--litho-ochre);
+        }
+
+        .scene-quote {
+            background: rgba(214, 158, 73, 0.22);
+            border-left: 4px solid var(--litho-red);
+            padding: 10px 14px;
+            font-family: var(--font-body);
+            font-style: italic;
+            font-size: 0.92rem;
+            line-height: 1.5;
+            margin: 0 0 12px;
+        }
+
+        .modal-bio {
+            font-family: var(--font-body);
+            font-size: 0.96rem; line-height: 1.6;
+            margin: 0;
+        }
+
+        .secret-letter {
+            display: none;
+            background: #261C1D;
+            border: 1.5px dashed var(--litho-ochre);
+            padding: 16px 18px;
+            margin-top: 4px;
+        }
+
+        .secret-letter.visible { display: block; }
+
+        .secret-stamp {
+            font-family: var(--font-display);
+            font-size: 0.76rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--litho-ochre);
+            margin-bottom: 6px;
+        }
+
+        .handwritten-note {
+            font-family: var(--font-body);
+            font-style: italic;
+            font-size: 0.96rem;
+            line-height: 1.55;
+            color: #F7EAD2;
+            margin: 0 0 10px;
+        }
+
+        .secret-hook {
+            font-family: var(--font-body);
+            font-size: 0.86rem;
+            color: #D6C5A9;
+            margin: 0;
+            border-top: 1px solid rgba(214, 158, 73, 0.3);
+            padding-top: 8px;
+        }
+
+        .relationship-row {
+            margin-top: 16px;
+            border-top: 2px solid currentColor;
+            padding-top: 12px;
+        }
+
+        .relationship-title {
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: 0.82rem; letter-spacing: 1.5px;
+            text-transform: uppercase; color: var(--litho-red);
+            margin-bottom: 6px;
+        }
+
+        .modal-content.secret-mode .relationship-title { color: var(--litho-ochre); }
+
+        .relationship-link {
+            background: var(--litho-paper-dark);
+            border: 1.5px solid var(--litho-ink);
+            color: var(--litho-ink);
+            padding: 6px 14px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            cursor: pointer;
+            text-transform: uppercase;
+            font-family: var(--font-display);
+            letter-spacing: 1px;
+            transition: all 0.2s;
+        }
+
+        .relationship-link:hover {
+            background: var(--litho-red);
+            color: var(--litho-paper);
+        }
+
+        .process-toggle-btn {
+            background: var(--litho-ochre);
+            border: 2px solid var(--litho-ink);
+            box-shadow: 4px 4px 0px var(--litho-ink);
+            color: var(--litho-ink);
+            padding: 10px 16px;
+            cursor: pointer;
+            font-family: var(--font-display); font-weight: 700;
+            letter-spacing: 1.5px; text-transform: uppercase;
+            font-size: 0.86rem; transition: all 0.2s ease;
+            margin-top: 16px; width: 100%;
+        }
+
+        .process-toggle-btn:hover {
+            background: var(--litho-red); color: var(--litho-paper);
+        }
+
+        .process-section {
+            display: none;
+            margin-top: 12px; padding: 14px;
+            background: var(--litho-paper-dark);
+            color: var(--litho-ink);
+            border: 2.5px solid var(--litho-ink);
+        }
+
+        .process-section.active { display: block; }
+
+        .process-section h4 {
+            font-family: var(--font-display); color: var(--litho-red);
+            font-size: 0.85rem; letter-spacing: 1.5px;
+            margin: 0 0 4px; text-transform: uppercase;
+        }
+
+        .process-section p {
+            font-family: var(--font-body);
+            font-size: 0.85rem;
+            line-height: 1.5; margin: 0 0 10px;
+        }
+
+        .process-section p:last-child { margin-bottom: 0; }
+
+        /* ---------------- FOOTER COLOPHON ---------------- */
+        footer {
+            max-width: 1100px;
+            margin: 40px auto 30px;
+            padding: 36px 24px;
+            border-top: 6px double var(--litho-ink);
+            background: rgba(255, 250, 238, 0.55);
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1.4fr 1.1fr 1.4fr;
+            gap: 28px;
+            border-bottom: 2px solid var(--litho-ink);
+            padding-bottom: 26px;
+            margin-bottom: 18px;
+        }
+
+        .footer-col h3 {
+            font-family: var(--font-display);
+            font-size: 1rem;
+            color: var(--litho-red);
+            text-transform: uppercase;
+            margin: 0 0 14px;
+            letter-spacing: 1.5px;
+            border-bottom: 2px solid var(--litho-teal);
+            padding-bottom: 4px;
+        }
+
+        .footer-col p {
+            font-family: var(--font-body);
+            font-size: 0.88rem;
+            line-height: 1.55;
+            margin-top: 0;
+        }
+
+        .swatch-box {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .color-specimen {
+            flex: 1 1 calc(50% - 8px);
+            border: 2px solid var(--litho-ink);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px;
+            background: #fff;
+            font-family: var(--font-body);
+            font-size: 0.72rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.15s;
+        }
+
+        .color-specimen:hover { transform: translateY(-2px); }
+
+        .color-dot {
+            width: 24px;
+            height: 24px;
+            border: 1px solid var(--litho-ink);
+            flex-shrink: 0;
+        }
+
+        .specimen-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-family: var(--font-body);
+            font-size: 0.78rem;
+        }
+
+        .specimen-table td {
+            padding: 5px 0;
+            border-bottom: 1px dashed rgba(28, 37, 41, 0.2);
+        }
+
+        .specimen-table td:last-child {
+            font-weight: bold;
+            color: var(--litho-red);
+            text-align: right;
+        }
+
+        .colophon-bottom {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+            font-size: 0.8rem;
+            color: var(--litho-teal);
+            text-transform: uppercase;
+            font-family: var(--font-display);
+            letter-spacing: 1px;
+        }
+
+        @media (max-width: 860px) {
+            .showcase-grid { grid-template-columns: 1fr; }
+            .scrollytell-area { grid-template-columns: 1fr; }
+            .timeline-sidebar { display: none; }
+            .ticket-grid { grid-template-columns: 1fr; }
+            .modal-content { grid-template-columns: 1fr; max-width: 440px; overflow-y: auto; }
+            .poster-stage { border-right: none; border-bottom: 4px solid var(--litho-ink); }
+            .modal-info { padding: 24px 20px; }
+            .footer-grid { grid-template-columns: 1fr; }
+            .story-pillars { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- PREMIERE MARQUEE & INTERACTIVE CONTROLS -->
+    <div class="premiere-bar">
+        <div class="premiere-badge">
+            <span class="live-dot"></span>
+            <span>PREMIERING GLOBALLY ON NETFLIX &bull; DECEMBER 4, 2026</span>
+        </div>
+        <div class="top-tools">
+            <button class="tool-pill" id="loupe-toggle-btn" onclick="toggleLoupe()">&#128269; Print Loupe: OFF</button>
+            <button class="tool-pill" id="audio-toggle-btn" onclick="toggleCinemaAudio()">&#9835; Cinema Score: OFF</button>
+        </div>
+    </div>
+
+    <header>
+        <div class="studio-credit">Pakistan’s First Netflix Original Series &bull; Vintage Lollywood Key Art</div>
+        <div class="studio-sub">Presents a Multi-Generational Architectural &amp; Visual Storytelling Campaign</div>
+        <h2 class="urdu-title" lang="ur" dir="rtl">جو بچے ہیں سنگ سمیٹ لو</h2>
+        <h1>JO BACHAY HAIN SANG SAMAIT LO</h1>
+        <div class="english-subtitle">All The Love Our Hearts Carry</div>
+        <p class="hook-quote">“Every love story begins before it starts—across three generations and three countries, six couples discover how love, and the wounds it leaves behind, pass from one generation to the next.”</p>
+        <div class="billing-row">
+            <span>Novel by <strong>Farhat Ishtiaq</strong></span>
+            <span>Filmed Across <strong>Pakistan &bull; Italy &bull; United Kingdom</strong></span>
+            <span>Key Art: <strong>1960s Lollywood Lithography</strong></span>
+        </div>
+    </header>
+
+    <!-- HERO ENSEMBLE POSTER -->
+    <section class="showcase-grid">
+        <div class="showcase-poster loupe-target" data-img="main-poster.jpg">
+            <img src="main-poster.jpg" alt="Ensemble Redesign Film Poster">
+
+            <button class="poster-pin" id="pin-shehryar" onclick="openModal('shehryar')" aria-label="Shehryar">
+                III<span class="pin-tip">Shehryar — Open Dossier</span>
+            </button>
+            <button class="poster-pin" id="pin-amina" onclick="openModal('amina')" aria-label="Amina">
+                IV<span class="pin-tip">Amina — Open Dossier</span>
+            </button>
+            <button class="poster-pin" id="pin-sikandar" onclick="openModal('sikandar')" aria-label="Sikandar">
+                I<span class="pin-tip">Sikandar — Open Dossier</span>
+            </button>
+            <button class="poster-pin" id="pin-liza" onclick="openModal('liza')" aria-label="Liza">
+                II<span class="pin-tip">Liza — Open Dossier</span>
+            </button>
+
+            <div class="poster-hero-header">
+                <span class="urdu-stamp" lang="ur" dir="rtl">جو بچے ہیں سنگ سمیٹ لو</span>
+                <span class="en-stamp">JO BACHAY HAIN SANG SAMAIT LO</span>
+            </div>
+            <div class="poster-hero-footer">
+                <div class="billing">All The Love Our Hearts Carry</div>
+                <div class="sub-billing">Streaming Worldwide December 4 on Netflix</div>
+            </div>
+        </div>
+
+        <div class="manifesto-panel">
+            <div>
+                <h3>Why This Story Demands Classic Cinema Art</h3>
+                <p><strong>An Unforgettable Family Saga:</strong> Adapted from Farhat Ishtiaq’s beloved novel, <em>Jo Bachay Hain Sang Samait Lo</em> weaves heartache, classical music, old family pride, and second-chance romance across decades.</p>
+                <p><strong>Explore the Generational Map &amp; Story Acts:</strong> Toggle the <strong>Generational Map</strong> over the palace below to trace all ten characters across three generations, hit <strong>▶ Play Tour</strong> to spotlight each Act, or click any starred landmark to uncover what they hide.</p>
+
+                <div class="story-pillars">
+                    <div class="pillar-card">
+                        <strong>3 Generations</strong>
+                        <span>Inherited Memory</span>
+                    </div>
+                    <div class="pillar-card">
+                        <strong>3 Countries</strong>
+                        <span>Pakistan • UK • Italy</span>
+                    </div>
+                    <div class="pillar-card">
+                        <strong>Dec 4, 2026</strong>
+                        <span>Netflix Premiere</span>
+                    </div>
+                </div>
+            </div>
+            <div class="quick-jump-row">
+                <a href="#haveli-section" class="jump-btn primary">&#9733; Step Inside the Haveli</a>
+                <a href="#ticket-section" class="jump-btn">&#9998; Claim Premiere Pass</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- LIVING HAVELI SCROLLYTELLER + GENERATIONAL MAP + STORY ACTS -->
+    <main class="stage-wrapper" id="haveli-section">
+        <div class="nav-controls">
+            <div class="instruction-banner">&#9733; Click a Star to Open Poster &bull; Toggle Map to See Full Family Tree</div>
+            <button class="blueprint-toggle" id="map-toggle-btn" onclick="toggleFamilyMap()">Generational Map: OFF</button>
+            <button class="blueprint-toggle" id="mode-toggle-btn" onclick="toggleBlueprintMode()">Blueprint Mode View</button>
+        </div>
+
+        <div class="scrollytell-area">
+            <!-- STORY ACTS DIRECTOR SIDEBAR -->
+            <aside class="timeline-sidebar">
+                <div class="sidebar-header">
+                    <span>Story Acts</span>
+                    <button class="tour-btn" id="tour-btn" onclick="toggleStoryTour()">&#9654; Play Tour</button>
+                </div>
+
+                <div class="timeline-marker active" id="side-top" onclick="activateAct('sikandar', 27, 120)">
+                    Act I. The Sky Domes
+                    <span>Sikandar • Mohatta Terrace</span>
+                </div>
+                <div class="timeline-marker" id="side-middle-l" onclick="activateAct('liza', 44, 420)">
+                    Act II. The Jharokha
+                    <span>Liza • Wazir Khan Tilework</span>
+                </div>
+                <div class="timeline-marker" id="side-middle-c" onclick="activateAct('shehryar', 61, 620)">
+                    Act III. The Royal Arch
+                    <span>Shehryar • Mughal Symmetry</span>
+                </div>
+                <div class="timeline-marker" id="side-bottom" onclick="activateAct('amina', 83, 880)">
+                    Act IV. Courtyard Gate
+                    <span>Amina • Lahore Fort Base</span>
+                </div>
+
+                <div class="act-preview-box" id="act-preview-box">
+                    <strong id="act-preview-title">Act I: The Solitary Heir</strong>
+                    <span id="act-preview-text">High above the courtyard, Sikandar guards a silence built over years of exile.</span>
+                    <button class="act-open-btn" id="act-preview-btn" onclick="openModal('sikandar')">Inspect Sikandar’s Poster &rarr;</button>
+                </div>
+            </aside>
+
+            <div class="haveli-container loupe-target" id="haveli-wrapper" data-img="haveli-bg.jpg">
+                <img src="haveli-bg.jpg" class="haveli-image" alt="Historical Pakistani Ancestral Haveli">
+
+                <div class="haveli-spotlight" id="haveli-spotlight"></div>
+
+                <svg class="tension-svg" viewBox="0 0 100 100" preserveAspectRatio="none">
+                    <line id="line-sikandar-liza" class="tension-line" x1="50" y1="27" x2="21" y2="44" />
+                    <line id="line-sikandar-shehryar" class="tension-line" x1="50" y1="27" x2="50" y2="61" />
+                    <line id="line-shehryar-amina" class="tension-line" x1="50" y1="61" x2="50" y2="83" />
+                    <line id="line-liza-amina" class="tension-line" x1="21" y1="44" x2="50" y2="83" />
+                </svg>
+
+                <div class="tension-pill" id="pill-sikandar-liza" style="top: 35%; left: 32%;">Music vs. Silence</div>
+                <div class="tension-pill" id="pill-sikandar-shehryar" style="top: 44%; left: 53%;">Unspoken Exile</div>
+                <div class="tension-pill" id="pill-shehryar-amina" style="top: 72%; left: 53%;">Pride vs. Memory</div>
+                <div class="tension-pill" id="pill-liza-amina" style="top: 66%; left: 31%;">Echoes of the Past</div>
+
+                <div class="lantern-glow" style="top: 25%; left: 48%;"></div>
+                <div class="lantern-glow" style="top: 43%; left: 66%; animation-delay: 1.1s;"></div>
+                <div class="lantern-glow" style="top: 80%; left: 48%; animation-delay: 0.6s;"></div>
+
+                <!-- Blueprint Mode Overlay -->
+                <div class="blueprint-overlay"></div>
+                <div class="blueprint-label" id="label-top">01: Mohatta Palace Cupolas (Karachi)</div>
+                <div class="blueprint-label" id="label-middle-l">02: Carved Wood Jharokha Balcony</div>
+                <div class="blueprint-label" id="label-middle-c">03: Wazir Khan Kashi-Kari Glazed Tile</div>
+                <div class="blueprint-label" id="label-bottom">04: Lahore Fort Red Sandstone &amp; Pietra Dura</div>
+
+                <!-- INTERACTIVE GENERATIONAL FAMILY MAP OVERLAY -->
+                <div class="family-map-layer" id="family-map-layer">
+                    <div class="gen-band-label" style="top: 15%;">Gen III &bull; Present (Lahore / Rome / London)</div>
+                    <div class="gen-band-label" style="top: 49%;">Gen II &bull; Parents &amp; Fractures</div>
+                    <div class="gen-band-label" style="top: 75%;">Gen I &bull; Ancestral Roots</div>
+                    <div class="map-legend-pill">&#9733; Red = Poster &bull; Solid = Bloodline &bull; Dashed = Marriage/Bond</div>
+
+                    <svg class="map-svg" viewBox="0 0 100 100" preserveAspectRatio="none">
+                        <line id="edge-murtaza-amina" class="bloodline romance" x1="32" y1="83" x2="50" y2="83" />
+                        <path id="edge-gen1-shehryar" class="bloodline" d="M 41 83 L 41 71 L 50 71 L 50 61" />
+                        <path id="edge-gen1-rukhsana" class="bloodline" d="M 41 83 L 41 71 L 78 71 L 78 61" />
+                        <line id="edge-zainab-shehryar" class="bloodline romance" x1="25" y1="61" x2="50" y2="61" />
+                        <line id="edge-shehryar-maria" class="bloodline romance" x1="50" y1="61" x2="66" y2="50" />
+                        <path id="edge-shehryar-sikandar" class="bloodline" d="M 38 61 L 38 37 L 50 37 L 50 27" />
+                        <path id="edge-maria-liza" class="bloodline" d="M 66 50 L 66 37 L 21 37 L 21 44" />
+                        <path id="edge-rukhsana-hamza" class="bloodline" d="M 78 61 L 78 33" />
+                        <line id="edge-liza-sikandar" class="bloodline romance" x1="21" y1="44" x2="50" y2="27" />
+                        <line id="edge-sikandar-hamza" class="bloodline" x1="50" y1="27" x2="78" y2="33" />
+                        <line id="edge-hamza-zara" class="bloodline romance" x1="78" y1="33" x2="83" y2="21" />
+                    </svg>
+
+                    <button class="map-node has-poster" data-key="sikandar" style="top: 27%; left: 50%;" onclick="selectMapNode('sikandar')">&#9733; Sikandar</button>
+                    <button class="map-node has-poster" data-key="liza" style="top: 44%; left: 21%;" onclick="selectMapNode('liza')">&#9733; Liza</button>
+                    <button class="map-node" data-key="hamza" style="top: 33%; left: 78%;" onclick="selectMapNode('hamza')">Hamza</button>
+                    <button class="map-node" data-key="zara" style="top: 21%; left: 83%;" onclick="selectMapNode('zara')">Zara</button>
+
+                    <button class="map-node" data-key="zainab" style="top: 61%; left: 25%;" onclick="selectMapNode('zainab')">Zainab</button>
+                    <button class="map-node has-poster" data-key="shehryar" style="top: 61%; left: 50%;" onclick="selectMapNode('shehryar')">&#9733; Shehryar</button>
+                    <button class="map-node" data-key="maria" style="top: 50%; left: 66%;" onclick="selectMapNode('maria')">Maria (Rome)</button>
+                    <button class="map-node" data-key="rukhsana" style="top: 61%; left: 78%;" onclick="selectMapNode('rukhsana')">Rukhsana</button>
+
+                    <button class="map-node" data-key="murtaza" style="top: 83%; left: 32%;" onclick="selectMapNode('murtaza')">Murtaza</button>
+                    <button class="map-node has-poster" data-key="amina" style="top: 83%; left: 50%;" onclick="selectMapNode('amina')">&#9733; Amina</button>
+
+                    <div class="map-info-drawer" id="map-info-drawer">
+                        <div class="map-drawer-top">
+                            <strong id="map-char-name">Character Name</strong>
+                            <span class="map-drawer-tag" id="map-char-gen">Generation</span>
+                        </div>
+                        <p class="map-drawer-desc" id="map-char-desc"></p>
+                        <button class="map-drawer-poster-btn" id="map-poster-link" style="display:none;">Open Illustrated Character Poster &rarr;</button>
+                    </div>
+                </div>
+
+                <!-- Standard Star Hotspots -->
+                <button class="hotspot" id="sikandar-btn"
+                    onmouseenter="showTensions('sikandar')" onmouseleave="clearTensions()"
+                    onclick="openModal('sikandar')" aria-label="Explore Sikandar Shehryar">
+                    <span class="hotspot-label">Sikandar Shehryar</span>
+                </button>
+                <button class="hotspot" id="liza-btn"
+                    onmouseenter="showTensions('liza')" onmouseleave="clearTensions()"
+                    onclick="openModal('liza')" aria-label="Explore Liza">
+                    <span class="hotspot-label">Liza</span>
+                </button>
+                <button class="hotspot" id="shehryar-btn"
+                    onmouseenter="showTensions('shehryar')" onmouseleave="clearTensions()"
+                    onclick="openModal('shehryar')" aria-label="Explore Shehryar">
+                    <span class="hotspot-label">Shehryar</span>
+                </button>
+                <button class="hotspot" id="amina-btn"
+                    onmouseenter="showTensions('amina')" onmouseleave="clearTensions()"
+                    onclick="openModal('amina')" aria-label="Explore Amina">
+                    <span class="hotspot-label">Amina</span>
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <!-- VINTAGE TICKET STUDIO -->
+    <section class="ticket-studio" id="ticket-section">
+        <div class="studio-box">
+            <h2>Vintage Lahore Cinema Premiere Pass</h2>
+            <p class="studio-desc">Customize a collectible 1960s lithograph premiere pass for the December 4 Netflix release—choose an ink edition, select your character dedication, and download a print-ready PNG.</p>
+            <div class="ticket-grid">
+                <div class="ticket-controls">
+                    <label for="guest-name">Guest Name on Pass</label>
+                    <input type="text" id="guest-name" value="Zoya A." maxlength="28" oninput="drawTicket()">
+
+                    <label for="ticket-palette">Lithograph Ink Edition</label>
+                    <select id="ticket-palette" onchange="drawTicket()">
+                        <option value="intezar">1956 Intezar Seafoam &amp; Vermilion</option>
+                        <option value="badnam">1966 Badnam Nocturne &amp; Ochre</option>
+                        <option value="lahore">Lahore Sandstone &amp; Lapis Ink</option>
+                    </select>
+
+                    <label for="ticket-dedication">Featured Architectural Tier</label>
+                    <select id="ticket-dedication" onchange="drawTicket()">
+                        <option value="ACT I • MOHATTA PALACE TERRACE (SIKANDAR)">Act I • Mohatta Palace (Sikandar)</option>
+                        <option value="ACT II • WAZIR KHAN JHAROKHA (LIZA)">Act II • Wazir Khan Jharokha (Liza)</option>
+                        <option value="ACT III • CENTRAL MUGHAL ARCH (SHEHRYAR)">Act III • Central Mughal Arch (Shehryar)</option>
+                        <option value="ACT IV • LAHORE FORT GATE (AMINA)">Act IV • Lahore Fort Gate (Amina)</option>
+                    </select>
+
+                    <button class="download-ticket-btn" onclick="downloadTicket()">&#8681; Download Premiere Pass (.PNG)</button>
+                </div>
+
+                <div class="ticket-canvas-wrap">
+                    <canvas id="ticket-canvas" width="680" height="290"></canvas>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ARCHIVAL LOUPE LENS -->
+    <div class="loupe-lens" id="loupe-lens"></div>
+
+    <!-- DRAMATIC CHARACTER DOSSIER MODAL -->
+    <div class="modal" id="char-modal" role="dialog" aria-modal="true">
+        <div class="modal-content" id="modal-card">
+            <button class="close-btn" onclick="closeModal()" aria-label="Close modal">&times;</button>
+            
+            <div class="poster-stage">
+                <div class="poster-frame" id="tilt-poster">
+                    <img id="modal-img" src="" alt="Character Poster">
+                    <div class="poster-sheen" id="poster-sheen"></div>
+                    <div class="poster-top-type">
+                        <span class="mini-urdu" lang="ur" dir="rtl">جو بچے ہیں سنگ سمیٹ لو</span>
+                        <span class="mini-eng">Jo Bachay Hain Sang Samait Lo</span>
+                    </div>
+                    <div class="poster-bottom-type">
+                        <div class="char-stamp" id="poster-char-name">Character</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="modal-info">
+                <div>
+                    <div class="modal-top-bar">
+                        <div class="tier-badge" id="modal-tier">Tier</div>
+                        <button class="motif-btn" onclick="playCharacterMotif()">&#9835; Play Character Motif</button>
+                    </div>
+                    <h2 class="modal-character" id="modal-title">Name</h2>
+                    <div class="modal-role" id="modal-role">Role</div>
+
+                    <div class="truth-tabs">
+                        <button class="truth-tab active" id="tab-public" onclick="setTruthMode(false)">Public Face</button>
+                        <button class="truth-tab" id="tab-secret" onclick="setTruthMode(true)">&#9993; What They Hide</button>
+                    </div>
+
+                    <div id="public-view">
+                        <blockquote class="scene-quote" id="modal-quote">Quote</blockquote>
+                        <p class="modal-bio" id="modal-bio">Bio</p>
+                    </div>
+
+                    <div class="secret-letter" id="secret-view">
+                        <div class="secret-stamp">Archival Fragment &bull; Unsent Confession</div>
+                        <p class="handwritten-note" id="modal-secret-note"></p>
+                        <p class="secret-hook" id="modal-secret-hook"></p>
+                    </div>
+                    
+                    <div class="relationship-row">
+                        <div class="relationship-title">Generational Connection:</div>
+                        <button class="relationship-link" id="rel-link" onclick="navigateFamily()">Next Character &rarr;</button>
+                    </div>
+                </div>
+
+                <div>
+                    <button class="process-toggle-btn" id="process-btn" onclick="toggleProcess()">+ Behind the Art &amp; AI Process</button>
+                    <div class="process-section" id="process-box">
+                        <h4>Architectural Reference</h4>
+                        <p id="process-arch"></p>
+                        <h4>Lollywood Lithograph &amp; AI Notes</h4>
+                        <p id="process-notes"></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- DESIGN SYSTEM & LITHOGRAPH COLOPHON -->
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h3>Project Colophon</h3>
+                <p>ART 3041 — AI for Designers Final Experimental Project by <strong>Zoya A</strong>. Reimagining Netflix’s <em>Jo Bachay Hain Sang Samait Lo</em> through 1960s Pakistani Lollywood cinema lithography and historical Mughal/Sindhi architecture.</p>
+            </div>
+            <div class="footer-col">
+                <h3>Lithograph Ink Swatches</h3>
+                <div class="swatch-box">
+                    <div class="color-specimen" onclick="copyHex('#EDE2C8', this)">
+                        <div class="color-dot" style="background: #EDE2C8;"></div>
+                        <span>Paper #EDE2C8</span>
+                    </div>
+                    <div class="color-specimen" onclick="copyHex('#356866', this)">
+                        <div class="color-dot" style="background: #356866;"></div>
+                        <span>Teal #356866</span>
+                    </div>
+                    <div class="color-specimen" onclick="copyHex('#C4422B', this)">
+                        <div class="color-dot" style="background: #C4422B;"></div>
+                        <span>Red #C4422B</span>
+                    </div>
+                    <div class="color-specimen" onclick="copyHex('#D69E49', this)">
+                        <div class="color-dot" style="background: #D69E49;"></div>
+                        <span>Ochre #D69E49</span>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h3>Two-Font Typography System</h3>
+                <table class="specimen-table">
+                    <tr><td>Display, Titles &amp; UI Controls</td><td>Oswald (Bold / Semi-Bold)</td></tr>
+                    <tr><td>Editorial Body, Quotes &amp; Archive</td><td>Courier Prime (Regular / Italic)</td></tr>
+                    <tr><td>Urdu Calligraphic Title Script</td><td>Noto Nastaliq Urdu</td></tr>
+                </table>
+            </div>
+        </div>
+        <div class="colophon-bottom">
+            <span>Lahore &bull; Karachi &bull; Multan Architectural Key Art Archive</span>
+            <span>ART 3041 Final Interactive Build &copy; 2026</span>
+        </div>
+    </footer>
+
+    <script>
+        const characters = {
+            sikandar: {
+                tier: "Act I • Mohatta Palace Terrace",
+                title: "Sikandar Shehryar",
+                stamp: "Sikandar",
+                role: "Present Generation — Guarded & Solitary",
+                quote: "“Some silences aren’t empty—they are built stone by stone to keep everyone who might love you from getting too close.”",
+                bio: "Shaped by years of emotional exile and unspoken family fractures, Sikandar stands high on the open sandstone terraces—close to the sky yet cut off from the warmth of the courtyard below.",
+                secretNote: "“They think I chose distance because I feel nothing. The truth is I remember every word said in that courtyard—and I am terrified of becoming the man who said them.”",
+                secretHook: "Watch on Netflix Dec 4: Can Liza’s relentless warmth dismantle the walls Sikandar spent a lifetime building?",
+                motif: [220.00, 261.63, 207.65],
+                img: "sikandar.jpg",
+                arch: "Inspired by Karachi's Mohatta Palace Jodhpur sandstone scalloped arches and twilight rooftop cupolas, symbolizing distance and introspection.",
+                notes: "Generated with dramatic chiaroscuro rim lighting and hand-painted Lollywood oil-on-canvas brushwork to counter Netflix's flat modern key art.",
+                nextChar: "liza",
+                linkLabel: "Next: Liza (Wazir Khan Jharokha) →"
+            },
+            liza: {
+                tier: "Act II • Wazir Khan Jharokha",
+                title: "Liza",
+                stamp: "Liza",
+                role: "Present Generation — Music & Awakening",
+                quote: "“When music enters a closed room, even the oldest walls forget how to stay cold.”",
+                bio: "Warm, expressive, and unafraid of feeling deeply, Liza brings color and melody back into Sikandar’s guarded world—framed by vibrant floral tilework and carved wooden balconies.",
+                secretNote: "“Everyone sees the girl who laughs easily and plays without fear. Nobody sees how hard it is to keep holding out your hand to someone who keeps flinching.”",
+                secretHook: "Watch on Netflix Dec 4: Across Rome and Lahore, Liza’s music awakens a truth buried for decades.",
+                motif: [261.63, 329.63, 392.00],
+                img: "liza.jpg",
+                arch: "Framed inside a traditional carved wooden jharokha surrounded by 17th-century Wazir Khan Mosque turquoise and cobalt kashi-kari tilework.",
+                notes: "Rich crimson, saffron, and turquoise pigment blocking echoes hand-painted Lahore cinema billboards, leaving clean parchment margins for Urdu-English display typography.",
+                nextChar: "shehryar",
+                linkLabel: "Next: Shehryar (Central Mughal Arch) →"
+            },
+            shehryar: {
+                tier: "Act III • Central Mughal Arch",
+                title: "Shehryar",
+                stamp: "Shehryar",
+                role: "Older Generation — Pride & Silence",
+                quote: "“A family name can be a shelter—or a fortress whose gates never open from the inside.”",
+                bio: "Positioned at the structural center of the haveli, Shehryar embodies the weight of family pride, old wounds, and the rigid symmetry that separates one generation from the next.",
+                secretNote: "“I believed protecting our pride meant never bending. Now the house is spotless, the halls are quiet—and the people I loved most live worlds away.”",
+                secretHook: "Watch on Netflix Dec 4: What really happened in the past that fractured Shehryar’s household?",
+                motif: [146.83, 130.81, 110.00],
+                img: "shehryar.jpg",
+                arch: "Anchored within a formal cobalt-blue and gold glazed tile Mughal archway representing authority, tradition, and unyielding structure.",
+                notes: "Composed as a centered, theatrical Lollywood character card with deliberate brushstroke texture and restrained palette contrast.",
+                nextChar: "amina",
+                linkLabel: "Next: Amina (Lahore Fort Gate) →"
+            },
+            amina: {
+                tier: "Act IV • Lahore Fort Courtyard Gate",
+                title: "Amina",
+                stamp: "Amina",
+                role: "Ancestral Memory — Grace & Continuity",
+                quote: "“Every fracture upstairs still remembers the hands that laid the foundation.”",
+                bio: "Rooted at the ground-floor sandstone gateway where the family's story begins, Amina holds the tenderness, patience, and enduring memory that binds every floor above her.",
+                secretNote: "“I kept every letter they never sent each other. One day the doors of this courtyard will open again—and they will finally understand what love cost us.”",
+                secretHook: "Watch on Netflix Dec 4: Amina’s memories hold the key to healing three generations.",
+                motif: [293.66, 349.23, 440.00],
+                img: "amina.jpg",
+                arch: "Inspired by Lahore Fort's red sandstone Mughal arches, pietra dura floral marble inlays, and warm brass courtyard lanterns.",
+                notes: "Softened with warm amber lantern glow, antique rose tones, and gold zardosi highlights to evoke classic South Asian literary cinema.",
+                nextChar: "sikandar",
+                linkLabel: "Return to Top: Sikandar →"
+            }
+        };
+
+        let currentActiveChar = 'sikandar';
+
+        /* ---------------- STORY ACTS DIRECTOR & SPOTLIGHT ---------------- */
+        const actDetails = {
+            sikandar: {
+                sideId: 'side-top',
+                yPercent: 27,
+                offset: 120,
+                heading: 'Act I: The Solitary Heir',
+                summary: 'High above the courtyard, Sikandar guards a silence built over years of exile.',
+                btnLabel: 'Inspect Sikandar’s Poster →'
+            },
+            liza: {
+                sideId: 'side-middle-l',
+                yPercent: 44,
+                offset: 420,
+                heading: 'Act II: Melody in the Tiles',
+                summary: 'Framed by Wazir Khan’s turquoise mosaic, Liza brings warmth into a guarded world.',
+                btnLabel: 'Inspect Liza’s Poster →'
+            },
+            shehryar: {
+                sideId: 'side-middle-c',
+                yPercent: 61,
+                offset: 620,
+                heading: 'Act III: The Weight of Pride',
+                summary: 'At the haveli’s central arch, Shehryar holds the rigid symmetry of old family wounds.',
+                btnLabel: 'Inspect Shehryar’s Poster →'
+            },
+            amina: {
+                sideId: 'side-bottom',
+                yPercent: 83,
+                offset: 880,
+                heading: 'Act IV: Foundation of Memory',
+                summary: 'At the red sandstone gate, Amina keeps the tenderness binding every floor above.',
+                btnLabel: 'Inspect Amina’s Poster →'
+            }
+        };
+
+        let tourTimer = null;
+
+        function activateAct(charKey, yPercent, offset, shouldScroll = true) {
+            const info = actDetails[charKey];
+            document.querySelectorAll('.timeline-marker').forEach(el => el.classList.remove('active'));
+            document.getElementById(info.sideId).classList.add('active');
+
+            document.getElementById('act-preview-title').innerText = info.heading;
+            document.getElementById('act-preview-text').innerText = info.summary;
+            const openBtn = document.getElementById('act-preview-btn');
+            openBtn.innerText = info.btnLabel;
+            openBtn.onclick = () => openModal(charKey);
+
+            const spot = document.getElementById('haveli-spotlight');
+            spot.style.background = `radial-gradient(ellipse 75% 22% at 50% ${yPercent}%, rgba(255, 235, 180, 0.08) 0%, rgba(18, 22, 26, 0.68) 100%)`;
+            spot.classList.add('active');
+
+            showTensions(charKey);
+
+            if (shouldScroll) {
+                const container = document.querySelector('.scrollytell-area');
+                window.scrollTo({
+                    top: container.offsetTop + offset - 60,
+                    behavior: 'smooth'
+                });
+            }
+        }
+
+        function toggleStoryTour() {
+            const btn = document.getElementById('tour-btn');
+            if (tourTimer) {
+                clearInterval(tourTimer);
+                tourTimer = null;
+                btn.innerHTML = '&#9654; Play Tour';
+                document.getElementById('haveli-spotlight').classList.remove('active');
+                clearTensions();
+                return;
+            }
+            const order = ['sikandar', 'liza', 'shehryar', 'amina'];
+            let idx = 0;
+            btn.innerHTML = '&#9724; Stop Tour';
+            activateAct(order[idx], actDetails[order[idx]].yPercent, actDetails[order[idx]].offset, true);
+
+            tourTimer = setInterval(() => {
+                idx++;
+                if (idx >= order.length) {
+                    clearInterval(tourTimer);
+                    tourTimer = null;
+                    btn.innerHTML = '&#9654; Play Tour';
+                    document.getElementById('haveli-spotlight').classList.remove('active');
+                    clearTensions();
+                    return;
+                }
+                const key = order[idx];
+                activateAct(key, actDetails[key].yPercent, actDetails[key].offset, true);
+            }, 3400);
+        }
+
+        /* ---------------- GENERATIONAL FAMILY MAP DATA & LOGIC ---------------- */
+        const mapCharacters = {
+            sikandar: {
+                name: "Sikandar Shehryar",
+                gen: "Generation III • Lahore / London",
+                desc: "Son of Shehryar & Zainab; half-brother to Liza. Carries the emotional fallout of his parents' estrangement until Liza's music breaks through his isolation.",
+                edges: ["edge-shehryar-sikandar", "edge-liza-sikandar", "edge-sikandar-hamza"],
+                posterKey: "sikandar"
+            },
+            liza: {
+                name: "Liza",
+                gen: "Generation III • Rome / Lahore",
+                desc: "Daughter of Maria and Shehryar. Raised in Italy with a passionate, musical spirit, she bridges two worlds and awakens Sikandar's guarded heart.",
+                edges: ["edge-maria-liza", "edge-liza-sikandar"],
+                posterKey: "liza"
+            },
+            hamza: {
+                name: "Hamza",
+                gen: "Generation III • Cousin & Confidant",
+                desc: "Son of Rukhsana and Sikandar's closest cousin. Acts as the steady emotional anchor helping Sikandar confront the family's buried history.",
+                edges: ["edge-rukhsana-hamza", "edge-sikandar-hamza", "edge-hamza-zara"],
+                posterKey: null
+            },
+            zara: {
+                name: "Zara",
+                gen: "Generation III • New Chapter",
+                desc: "Connected to Hamza in the third generation—representing a young love story learning not to repeat the prideful mistakes of the elders.",
+                edges: ["edge-hamza-zara"],
+                posterKey: null
+            },
+            shehryar: {
+                name: "Shehryar",
+                gen: "Generation II • Patriarch",
+                desc: "Son of Murtaza & Amina. Caught between family duty in Pakistan (Zainab) and a past love in Rome (Maria), his silence shapes the next generation.",
+                edges: ["edge-gen1-shehryar", "edge-zainab-shehryar", "edge-shehryar-maria", "edge-shehryar-sikandar"],
+                posterKey: "shehryar"
+            },
+            zainab: {
+                name: "Zainab",
+                gen: "Generation II • Sikandar's Mother",
+                desc: "Married to Shehryar. Her quiet endurance and unspoken heartbreak leave a lasting imprint on Sikandar's view of trust and marriage.",
+                edges: ["edge-zainab-shehryar", "edge-shehryar-sikandar"],
+                posterKey: null
+            },
+            maria: {
+                name: "Maria",
+                gen: "Generation II • Rome",
+                desc: "Liza's mother in Italy whose past bond with Shehryar connects Lahore and Rome across decades.",
+                edges: ["edge-shehryar-maria", "edge-maria-liza"],
+                posterKey: null
+            },
+            rukhsana: {
+                name: "Rukhsana",
+                gen: "Generation II • Shehryar's Sister",
+                desc: "Daughter of Murtaza & Amina and mother to Hamza. Bridges the extended household across generations.",
+                edges: ["edge-gen1-rukhsana", "edge-rukhsana-hamza"],
+                posterKey: null
+            },
+            amina: {
+                name: "Amina",
+                gen: "Generation I • Matriarch & Roots",
+                desc: "Wife of Murtaza and grandmother to Sikandar, Liza, and Hamza. Anchored at the courtyard gate, she preserves the empathy that holds the family together.",
+                edges: ["edge-murtaza-amina", "edge-gen1-shehryar", "edge-gen1-rukhsana"],
+                posterKey: "amina"
+            },
+            murtaza: {
+                name: "Murtaza",
+                gen: "Generation I • Ancestral Foundation",
+                desc: "Patriarch alongside Amina at the foundation of the haveli—where the family's traditions, values, and first sacrifices began.",
+                edges: ["edge-murtaza-amina", "edge-gen1-shehryar", "edge-gen1-rukhsana"],
+                posterKey: null
+            }
+        };
+
+        function toggleFamilyMap() {
+            const wrapper = document.getElementById('haveli-wrapper');
+            const btn = document.getElementById('map-toggle-btn');
+            if (wrapper.classList.contains('blueprint-active')) {
+                toggleBlueprintMode();
+            }
+            document.getElementById('haveli-spotlight').classList.remove('active');
+            clearTensions();
+
+            const isActive = wrapper.classList.toggle('map-active');
+            btn.classList.toggle('active-mode', isActive);
+            btn.innerText = isActive ? "Generational Map: ON" : "Generational Map: OFF";
+            if (isActive) {
+                selectMapNode('sikandar');
+            }
+        }
+
+        function selectMapNode(key) {
+            const data = mapCharacters[key];
+            if (!data) return;
+
+            document.querySelectorAll('.map-node').forEach(n => n.classList.remove('selected'));
+            const activeNode = document.querySelector(`.map-node[data-key="${key}"]`);
+            if (activeNode) activeNode.classList.add('selected');
+
+            document.querySelectorAll('.bloodline').forEach(el => el.classList.remove('highlight'));
+            data.edges.forEach(edgeId => {
+                const edge = document.getElementById(edgeId);
+                if (edge) edge.classList.add('highlight');
+            });
+
+            document.getElementById('map-char-name').innerText = data.name;
+            document.getElementById('map-char-gen').innerText = data.gen;
+            document.getElementById('map-char-desc').innerText = data.desc;
+
+            const posterBtn = document.getElementById('map-poster-link');
+            if (data.posterKey) {
+                posterBtn.style.display = 'inline-block';
+                posterBtn.onclick = () => openModal(data.posterKey);
+            } else {
+                posterBtn.style.display = 'none';
+            }
+
+            document.getElementById('map-info-drawer').classList.add('visible');
+        }
+
+        /* ---------------- RELATIONSHIP TENSION THREADS ---------------- */
+        const tensionMap = {
+            sikandar: ['sikandar-liza', 'sikandar-shehryar'],
+            liza:     ['sikandar-liza', 'liza-amina'],
+            shehryar: ['sikandar-shehryar', 'shehryar-amina'],
+            amina:    ['shehryar-amina', 'liza-amina']
+        };
+
+        function showTensions(charKey) {
+            clearTensions();
+            (tensionMap[charKey] || []).forEach(pair => {
+                const line = document.getElementById('line-' + pair);
+                const pill = document.getElementById('pill-' + pair);
+                if (line) line.classList.add('visible');
+                if (pill) pill.classList.add('visible');
+            });
+        }
+
+        function clearTensions() {
+            document.querySelectorAll('.tension-line, .tension-pill').forEach(el => {
+                el.classList.remove('visible');
+            });
+        }
+
+        /* ---------------- 3D POSTER TILT & LANTERN SHEEN ---------------- */
+        const tiltPoster = document.getElementById('tilt-poster');
+        const posterSheen = document.getElementById('poster-sheen');
+
+        tiltPoster.addEventListener('mousemove', (e) => {
+            const rect = tiltPoster.getBoundingClientRect();
+            const x = (e.clientX - rect.left) / rect.width;
+            const y = (e.clientY - rect.top) / rect.height;
+            const rotateY = (x - 0.5) * 14;
+            const rotateX = (0.5 - y) * 14;
+            tiltPoster.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.02)`;
+            posterSheen.style.background = `radial-gradient(circle at ${x * 100}% ${y * 100}%, rgba(255, 224, 150, 0.36), transparent 62%)`;
+        });
+
+        tiltPoster.addEventListener('mouseleave', () => {
+            tiltPoster.style.transform = 'rotateX(0deg) rotateY(0deg) scale(1)';
+        });
+
+        /* ---------------- PUBLIC FACE VS. SECRET TRUTH ---------------- */
+        function setTruthMode(isSecret) {
+            const card = document.getElementById('modal-card');
+            const pubTab = document.getElementById('tab-public');
+            const secTab = document.getElementById('tab-secret');
+            const pubView = document.getElementById('public-view');
+            const secView = document.getElementById('secret-view');
+
+            card.classList.toggle('secret-mode', isSecret);
+            pubTab.classList.toggle('active', !isSecret);
+            secTab.classList.toggle('active', isSecret);
+            pubView.style.display = isSecret ? 'none' : 'block';
+            secView.classList.toggle('visible', isSecret);
+        }
+
+        /* ---------------- ARCHIVAL PRINT LOUPE ---------------- */
+        let loupeEnabled = false;
+        const loupeEl = document.getElementById('loupe-lens');
+
+        function toggleLoupe() {
+            loupeEnabled = !loupeEnabled;
+            const btn = document.getElementById('loupe-toggle-btn');
+            btn.classList.toggle('active', loupeEnabled);
+            btn.innerHTML = loupeEnabled ? "&#128269; Print Loupe: ON" : "&#128269; Print Loupe: OFF";
+            if (!loupeEnabled) loupeEl.style.display = 'none';
+        }
+
+        document.querySelectorAll('.loupe-target').forEach(target => {
+            target.addEventListener('mousemove', (e) => {
+                if (!loupeEnabled) return;
+                const rect = target.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                const zoom = 2.4;
+
+                loupeEl.style.display = 'block';
+                loupeEl.style.left = (e.clientX - 85) + 'px';
+                loupeEl.style.top = (e.clientY - 85) + 'px';
+                loupeEl.style.backgroundImage = `url('${target.dataset.img}')`;
+                loupeEl.style.backgroundSize = `${rect.width * zoom}px ${rect.height * zoom}px`;
+                loupeEl.style.backgroundPosition = `${-(x * zoom - 85)}px ${-(y * zoom - 85)}px`;
+            });
+
+            target.addEventListener('mouseleave', () => {
+                loupeEl.style.display = 'none';
+            });
+        });
+
+        /* ---------------- WEB AUDIO SCORE & CHARACTER MOTIFS ---------------- */
+        let audioCtx = null;
+        let isPlayingAudio = false;
+        let masterGain = null;
+
+        function ensureAudio() {
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+            if (audioCtx.state === 'suspended') audioCtx.resume();
+        }
+
+        function toggleCinemaAudio() {
+            const btn = document.getElementById('audio-toggle-btn');
+            ensureAudio();
+            if (!isPlayingAudio) {
+                if (!masterGain) {
+                    masterGain = audioCtx.createGain();
+                    masterGain.gain.setValueAtTime(0.001, audioCtx.currentTime);
+                    masterGain.connect(audioCtx.destination);
+
+                    const freqs = [130.81, 196.00, 261.63, 329.63];
+                    freqs.forEach((f, idx) => {
+                        const osc = audioCtx.createOscillator();
+                        const filter = audioCtx.createBiquadFilter();
+                        osc.type = idx % 2 === 0 ? 'triangle' : 'sine';
+                        osc.frequency.setValueAtTime(f, audioCtx.currentTime);
+                        filter.type = 'lowpass';
+                        filter.frequency.setValueAtTime(520, audioCtx.currentTime);
+                        osc.connect(filter);
+                        filter.connect(masterGain);
+                        osc.start();
+                    });
+                }
+                masterGain.gain.exponentialRampToValueAtTime(0.06, audioCtx.currentTime + 1.0);
+                isPlayingAudio = true;
+                btn.classList.add('active');
+                btn.innerHTML = "&#9835; Cinema Score: ON";
+            } else {
+                masterGain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.7);
+                isPlayingAudio = false;
+                btn.classList.remove('active');
+                btn.innerHTML = "&#9835; Cinema Score: OFF";
+            }
+        }
+
+        function playCharacterMotif() {
+            ensureAudio();
+            const notes = characters[currentActiveChar].motif;
+            notes.forEach((freq, i) => {
+                const start = audioCtx.currentTime + i * 0.34;
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(freq, start);
+
+                gain.gain.setValueAtTime(0.0001, start);
+                gain.gain.exponentialRampToValueAtTime(0.11, start + 0.06);
+                gain.gain.exponentialRampToValueAtTime(0.0001, start + 0.75);
+
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start(start);
+                osc.stop(start + 0.8);
+            });
+        }
+
+        /* ---------------- SCROLL TRACKER & BLUEPRINT TOGGLE ---------------- */
+        window.addEventListener('scroll', () => {
+            if (tourTimer) return;
+            const container = document.querySelector('.scrollytell-area');
+            if (!container) return;
+            const scrollPos = window.scrollY - container.offsetTop + 160;
+            const height = container.offsetHeight;
+
+            document.querySelectorAll('.timeline-marker').forEach(el => el.classList.remove('active'));
+
+            if (scrollPos < height * 0.32) {
+                document.getElementById('side-top').classList.add('active');
+            } else if (scrollPos < height * 0.54) {
+                document.getElementById('side-middle-l').classList.add('active');
+            } else if (scrollPos < height * 0.75) {
+                document.getElementById('side-middle-c').classList.add('active');
+            } else {
+                document.getElementById('side-bottom').classList.add('active');
+            }
+        });
+
+        function toggleBlueprintMode() {
+            const container = document.getElementById('haveli-wrapper');
+            const btn = document.getElementById('mode-toggle-btn');
+            if (container.classList.contains('map-active')) {
+                container.classList.remove('map-active');
+                const mapBtn = document.getElementById('map-toggle-btn');
+                mapBtn.classList.remove('active-mode');
+                mapBtn.innerText = "Generational Map: OFF";
+            }
+            const isBlueprint = container.classList.toggle('blueprint-active');
+            btn.classList.toggle('active-mode', isBlueprint);
+            btn.innerText = isBlueprint ? "Cinema Paint View" : "Blueprint Mode View";
+        }
+
+        function openModal(charKey) {
+            currentActiveChar = charKey;
+            const char = characters[charKey];
+            document.getElementById('modal-img').src = char.img;
+            document.getElementById('poster-char-name').innerText = char.stamp;
+            document.getElementById('modal-tier').innerText = char.tier;
+            document.getElementById('modal-title').innerText = char.title;
+            document.getElementById('modal-role').innerText = char.role;
+            document.getElementById('modal-quote').innerText = char.quote;
+            document.getElementById('modal-bio').innerText = char.bio;
+            document.getElementById('modal-secret-note').innerText = char.secretNote;
+            document.getElementById('modal-secret-hook').innerText = char.secretHook;
+            document.getElementById('process-arch').innerText = char.arch;
+            document.getElementById('process-notes').innerText = char.notes;
+            document.getElementById('rel-link').innerText = char.linkLabel;
+
+            setTruthMode(false);
+            document.getElementById('process-box').classList.remove('active');
+            document.getElementById('process-btn').innerText = "+ Behind the Art & AI Process";
+            document.getElementById('char-modal').classList.add('active');
+
+            if (isPlayingAudio) playCharacterMotif();
+        }
+
+        function closeModal() {
+            document.getElementById('char-modal').classList.remove('active');
+        }
+
+        function navigateFamily() {
+            openModal(characters[currentActiveChar].nextChar);
+        }
+
+        function toggleProcess() {
+            const box = document.getElementById('process-box');
+            const btn = document.getElementById('process-btn');
+            const isOpen = box.classList.toggle('active');
+            btn.innerText = isOpen ? "− Hide Design Process" : "+ Behind the Art & AI Process";
+        }
+
+        function copyHex(hex, el) {
+            navigator.clipboard.writeText(hex);
+            const label = el.querySelector('span');
+            const original = label.innerText;
+            label.innerText = "Copied " + hex;
+            setTimeout(() => label.innerText = original, 1200);
+        }
+
+        /* ---------------- VINTAGE TICKET CANVAS GENERATOR (2-FONT SYSTEM) ---------------- */
+        function drawTicket() {
+            const canvas = document.getElementById('ticket-canvas');
+            const ctx = canvas.getContext('2d');
+            const guest = (document.getElementById('guest-name').value || "SPECIAL GUEST").toUpperCase();
+            const paletteKey = document.getElementById('ticket-palette').value;
+            const tierText = document.getElementById('ticket-dedication').value;
+
+            const palettes = {
+                intezar: { bg: "#EDE2C8", primary: "#C4422B", secondary: "#356866", ink: "#1C2529", accent: "#D69E49" },
+                badnam:  { bg: "#222930", primary: "#D69E49", secondary: "#C4422B", ink: "#F4EAD4", accent: "#75A39E" },
+                lahore:  { bg: "#F2E6D0", primary: "#1F4E78", secondary: "#B84A39", ink: "#1A1E24", accent: "#C9963B" }
+            };
+
+            const p = palettes[paletteKey];
+
+            ctx.fillStyle = p.bg;
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            ctx.strokeStyle = p.primary;
+            ctx.lineWidth = 8;
+            ctx.strokeRect(8, 8, canvas.width - 16, canvas.height - 16);
+
+            ctx.strokeStyle = p.ink;
+            ctx.lineWidth = 2;
+            ctx.strokeRect(18, 18, canvas.width - 36, canvas.height - 36);
+
+            ctx.save();
+            ctx.setLineDash([6, 6]);
+            ctx.strokeStyle = p.secondary;
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(490, 20);
+            ctx.lineTo(490, canvas.height - 20);
+            ctx.stroke();
+            ctx.restore();
+
+            ctx.fillStyle = p.secondary;
+            ctx.font = "bold 13px 'Oswald', sans-serif";
+            ctx.fillText("NETFLIX PAKISTAN ORIGINALS  •  SPECIAL SCREENING PASS", 36, 48);
+
+            ctx.fillStyle = p.primary;
+            ctx.font = "bold 32px 'Oswald', sans-serif";
+            ctx.fillText("JO BACHAY HAIN SANG SAMAIT LO", 36, 94, 430);
+
+            ctx.fillStyle = p.ink;
+            ctx.font = "bold 13px 'Courier Prime', monospace";
+            ctx.fillText("ALL THE LOVE OUR HEARTS CARRY • DEC 4 PREMIERE", 36, 126, 430);
+
+            ctx.fillStyle = p.secondary;
+            ctx.fillRect(36, 146, 430, 28);
+            ctx.fillStyle = p.bg;
+            ctx.font = "bold 13px 'Oswald', sans-serif";
+            ctx.fillText(tierText, 48, 165);
+
+            ctx.fillStyle = p.ink;
+            ctx.font = "13px 'Courier Prime', monospace";
+            ctx.fillText("ADMIT ONE:", 36, 206);
+            ctx.fillStyle = p.primary;
+            ctx.font = "bold 22px 'Oswald', sans-serif";
+            ctx.fillText(guest, 125, 208);
+
+            ctx.fillStyle = p.ink;
+            ctx.font = "12px 'Courier Prime', monospace";
+            ctx.fillText("NETFLIX GLOBAL PREMIERE  |  DEC 4, 2026  |  BALCONY BOX A", 36, 246);
+
+            ctx.fillStyle = p.primary;
+            ctx.font = "bold 16px 'Oswald', sans-serif";
+            ctx.fillText("ADMIT ONE", 535, 68);
+
+            ctx.fillStyle = p.ink;
+            ctx.font = "bold 13px 'Courier Prime', monospace";
+            ctx.fillText("ROW: HAVELI", 535, 110);
+            ctx.fillText("SEAT: 1966", 535, 134);
+            ctx.fillText("DEC 04, 2026", 535, 158);
+
+            ctx.fillStyle = p.accent;
+            ctx.fillRect(525, 185, 120, 62);
+            ctx.strokeStyle = p.ink;
+            ctx.strokeRect(525, 185, 120, 62);
+            ctx.fillStyle = p.ink;
+            ctx.font = "bold 14px 'Oswald', sans-serif";
+            ctx.fillText("LITHOGRAPH", 545, 212);
+            ctx.fillText("EDITION", 558, 232);
+        }
+
+        function downloadTicket() {
+            const canvas = document.getElementById('ticket-canvas');
+            const link = document.createElement('a');
+            link.download = 'jo-bachay-premiere-pass.png';
+            link.href = canvas.toDataURL('image/png');
+            link.click();
+        }
+
+        window.addEventListener('click', (e) => {
+            if (e.target === document.getElementById('char-modal')) closeModal();
+        });
+
+        window.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeModal();
+        });
+
+        window.addEventListener('DOMContentLoaded', drawTicket);
+    </script>
+</body>
+</html>
